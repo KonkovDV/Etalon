@@ -518,6 +518,22 @@
     "featurecounts_tests_failed": "0",
     "featurecounts_tests_passed": "52",
     "fp_snv_v5": "42",
+    "hg003_indel_f1": "0.9808",
+    "hg003_indel_f1_ci": "0.970–0.988",
+    "hg003_indel_fn": "12",
+    "hg003_indel_fp": "5",
+    "hg003_indel_precision": "0.9890",
+    "hg003_indel_recall": "0.9727",
+    "hg003_indel_truth": "439",
+    "hg003_mean_depth": "35.1",
+    "hg003_qc_checks": "9/9",
+    "hg003_snp_f1": "0.9981",
+    "hg003_snp_f1_ci": "0.997–0.999",
+    "hg003_snp_fn": "3",
+    "hg003_snp_fp": "7",
+    "hg003_snp_precision": "0.9974",
+    "hg003_snp_recall": "0.9989",
+    "hg003_snp_truth": "2661",
     "htslib_tests_failed": "0",
     "htslib_tests_passed": "364",
     "htslib_tests_total": "364",
@@ -942,14 +958,14 @@
       "hap.py giab_v5.0q": true
     }
   },
-  "source_sha256": "a38af9181c467b232b4873ebcf2de32e1db151a12fe40169e5980702da4d2c57",
+  "source_sha256": "10e5d0aa99bfca5e1300648564418380085fe2c4fd69dea8d4304ac47219c18f",
   "tests": {
     "collected": 179,
     "failed": 0,
     "passed": 179,
     "ran": true,
     "returncode": 0,
-    "summary": "179 passed in 5.66s"
+    "summary": "179 passed in 5.92s"
   },
   "versions": {
     "bcftools": "1.25",

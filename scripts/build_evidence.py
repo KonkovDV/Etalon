@@ -558,6 +558,21 @@ def build(run_tests):
             claims[k + "_f1_legacy"] = fmt(lg["f1"])
             claims[k + "_f1_legacy_ci"] = "%s–%s" % (fmt(lg["f1_ci"][0], 3), fmt(lg["f1_ci"][1], 3))
 
+    # второй эталонный образец: тот же код на HG003, выход прогона .github/workflows/pipeline.yml
+    hg003 = load("docs/results/hg003/HG003.report.json")
+    for vtype in ("SNP", "INDEL"):
+        r = row(hg003, "giab_v4.2.1", vtype)
+        k = "hg003_%s" % vtype.lower()
+        claims[k + "_f1"] = fmt(r["f1"])
+        claims[k + "_f1_ci"] = "%s–%s" % (fmt(r["f1_ci"][0], 3), fmt(r["f1_ci"][1], 3))
+        claims[k + "_recall"] = fmt(r["recall"])
+        claims[k + "_precision"] = fmt(r["precision"])
+        claims[k + "_fp"] = str(r["fp"])
+        claims[k + "_fn"] = str(r["fn"])
+        claims[k + "_truth"] = str(r["truth_total"])
+    claims["hg003_mean_depth"] = fmt(hg003["alignment"]["mean_depth"], 1)
+    claims["hg003_qc_checks"] = "%d/%d" % (sum(c["pass"] for c in hg003["checks"]), len(hg003["checks"]))
+
     def stratum(truth, vtype, subset):
         return next(r for r in ref["benchmark"][truth]["strata"] if r["type"] == vtype and r["subset"] == subset)
 

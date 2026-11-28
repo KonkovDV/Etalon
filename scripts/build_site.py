@@ -432,7 +432,7 @@ def index_page(ev, run, ctx):
         '<div class="panel"><h3>WGS</h3><ul class="flow" aria-label="Шаги WGS">'
         "<li>FASTQ</li><li>fastp</li><li>bwa-mem2</li><li>samtools</li><li>bcftools · Strelka2 · DeepVariant</li>"
         "<li>hap.py</li></ul><dl>"
-        "<dt>Эталон</dt><dd>GIAB HG002 v5.0q и v4.2.1, страты GIAB v3.6</dd>"
+        "<dt>Эталон</dt><dd>GIAB HG002 v5.0q и v4.2.1, HG003 v4.2.1, страты GIAB v3.6</dd>"
         "<dt>Данные</dt><dd>NovaSeq 6000, 2×151, %s пар ридов, %sx, chr20 2 Мб</dd>"
         "<dt>Точность</dt><dd>SNV F1 %s–%s, инделы %s–%s у трёх вызывателей</dd>"
         "<dt>Ресурсы</dt><dd>шаги вместе %s с, пик %s МБ; замер внутри шага</dd></dl></div>"
@@ -511,6 +511,11 @@ def index_page(ev, run, ctx):
                             "Strelka2 точнее bcftools, DeepVariant не точнее Strelka2",
                             "На одном BAM SNV F1 %s у Strelka2 и %s у DeepVariant; CPU у DeepVariant в %s раза больше."
                             % (c["strelka2_snp_v5_f1"], c["dv_snp_v5_f1"], c["dv_vs_strelka2_cpu_x"]),
+                        ),
+                        (
+                            "На втором образце точность та же",
+                            "HG003, отец HG002, тем же кодом: SNV F1 %s, инделы %s по v4.2.1; порог качества, "
+                            "настроенный на HG002, пройден без изменений." % (c["hg003_snp_f1"], c["hg003_indel_f1"]),
                         ),
                     ]
                 ),

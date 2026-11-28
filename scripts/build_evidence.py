@@ -518,6 +518,66 @@ def cram_claims():
     return claims
 
 
+def trio_claims():
+    """Ключи проверки трио (make trio): менделевские ошибки вызовов и эталонов, риды в позициях
+    вариантов, которые есть только у ребёнка, родство и отрицательный контроль."""
+    res = load("docs/results/trio/trio.json")
+    swap = load("docs/results/trio/swap.json")
+    calls, truth = res["trios"]  # порядок --trio в make trio: вызовы, затем эталоны
+    claims = {"trio_region_mb": fmt(res["region_bp"] / 1e6, 2)}
+    for tag, tr in (("calls", calls), ("truth", truth)):
+        claims["trio_%s_informative" % tag] = str(tr["informative"])
+        claims["trio_%s_errors" % tag] = str(tr["errors"])
+        claims["trio_%s_rate_pct" % tag] = fmt(100 * tr["rate"], 2)
+        claims["trio_%s_rate_ci_pct" % tag] = "%s–%s" % (fmt(100 * tr["rate_ci"][0], 2), fmt(100 * tr["rate_ci"][1], 2))
+        for vtype in ("SNV", "indel"):
+            t = tr["by_type"][vtype]
+            k = "trio_%s_%s" % (tag, vtype.lower())
+            claims[k + "_informative"] = str(t["informative"])
+            claims[k + "_errors"] = str(t["errors"])
+            claims[k + "_rate_pct"] = fmt(100 * t["rate"], 2)
+    claims["trio_errors_also_in_truth"] = str(calls["errors_also_in_truth"])
+    claims["trio_errors_from_calls"] = str(calls["errors_from_calls"])
+    by_member = dict.fromkeys((calls["child"], calls["father"], calls["mother"]), 0)
+    for e in calls["error_sites"]:
+        for m in e["vs_truth"]:
+            by_member[m] += 1
+    for m, n in by_member.items():
+        claims["trio_errors_from_%s" % m.lower()] = str(n)
+    # варианты только у ребёнка: ошибка есть и в эталонах, у ребёнка аллель, у родителей нет
+    only = [e for e in calls["error_sites"] if not e["vs_truth"] and e["kind"] == "extra" and e["type"] == "SNV"]
+    child, parents = calls["child"], (calls["father"], calls["mother"])
+    share = [e["reads"][child]["alt"] / e["reads"][child]["depth"] for e in only]
+    claims["trio_child_only_snv"] = str(len(only))
+    claims["trio_child_only_af_min_pct"] = fmt(100 * min(share), 0)
+    claims["trio_child_only_af_max_pct"] = fmt(100 * max(share), 0)
+    claims["trio_child_only_parent_alt_reads"] = str(sum(e["reads"][p]["alt"] for e in only for p in parents))
+    claims["trio_child_only_parent_depth_min"] = str(min(e["reads"][p]["depth"] for e in only for p in parents))
+    pos = sorted(e["pos"] for e in only)
+    # самое плотное скопление в окне 50 тыс. п.н.: больше всего вариантов, при равенстве — короче
+    n, span = max(
+        (j - i + 1, -(pos[j] - pos[i])) for i in range(len(pos)) for j in range(i, len(pos)) if pos[j] - pos[i] <= 50000
+    )
+    claims["trio_child_only_cluster_n"] = str(n)
+    claims["trio_child_only_cluster_kb"] = fmt(-span / 1000.0, 0)
+    pairs = {frozenset((p["a"], p["b"])): p for p in res["pairs"]}
+    dup = [pairs[frozenset((s, s + "_giab"))] for s in (calls["child"],) + parents]
+    po = [pairs[frozenset((calls["child"], p))] for p in parents]
+    spouses = pairs[frozenset(parents)]
+    claims["trio_phi_dup_min"] = fmt(min(p["kinship"] for p in dup), 3)
+    claims["trio_phi_po_min"] = fmt(min(p["kinship"] for p in po), 3)
+    claims["trio_phi_po_max"] = fmt(max(p["kinship"] for p in po), 3)
+    claims["trio_ibs0_po_max_pct"] = fmt(100 * max(p["ibs0_share"] for p in po), 2)
+    claims["trio_phi_parents"] = fmt(spouses["kinship"], 3)
+    claims["trio_ibs0_parents_pct"] = fmt(100 * spouses["ibs0_share"], 1)
+    expected = [p for p in res["pairs"] if p.get("expected")]
+    claims["trio_expected_ok"] = "%d/%d" % (sum(p["ok"] for p in expected), len(expected))
+    claims["trio_swap_caught"] = "да" if swap["failed"] else "нет"
+    swapped = next(p for p in swap["pairs"] if p.get("expected") == "duplicate")
+    claims["trio_swap_phi"] = fmt(swapped["kinship"], 3)
+    return claims
+
+
 def cohort_claims(ref, cram_formats, cohort=COHORT_120K):
     """Нижние оценки для когорты геномов 30x: CPU-часы и объём BAM и CRAM 3.1.
 
@@ -558,20 +618,21 @@ def build(run_tests):
             claims[k + "_f1_legacy"] = fmt(lg["f1"])
             claims[k + "_f1_legacy_ci"] = "%s–%s" % (fmt(lg["f1_ci"][0], 3), fmt(lg["f1_ci"][1], 3))
 
-    # второй эталонный образец: тот же код на HG003, выход прогона .github/workflows/pipeline.yml
-    hg003 = load("docs/results/hg003/HG003.report.json")
-    for vtype in ("SNP", "INDEL"):
-        r = row(hg003, "giab_v4.2.1", vtype)
-        k = "hg003_%s" % vtype.lower()
-        claims[k + "_f1"] = fmt(r["f1"])
-        claims[k + "_f1_ci"] = "%s–%s" % (fmt(r["f1_ci"][0], 3), fmt(r["f1_ci"][1], 3))
-        claims[k + "_recall"] = fmt(r["recall"])
-        claims[k + "_precision"] = fmt(r["precision"])
-        claims[k + "_fp"] = str(r["fp"])
-        claims[k + "_fn"] = str(r["fn"])
-        claims[k + "_truth"] = str(r["truth_total"])
-    claims["hg003_mean_depth"] = fmt(hg003["alignment"]["mean_depth"], 1)
-    claims["hg003_qc_checks"] = "%d/%d" % (sum(c["pass"] for c in hg003["checks"]), len(hg003["checks"]))
+    # родители HG002 как эталонные образцы: тот же код, выход прогона .github/workflows/pipeline.yml
+    for sample in ("hg003", "hg004"):
+        rep = load("docs/results/%s/%s.report.json" % (sample, sample.upper()))
+        for vtype in ("SNP", "INDEL"):
+            r = row(rep, "giab_v4.2.1", vtype)
+            k = "%s_%s" % (sample, vtype.lower())
+            claims[k + "_f1"] = fmt(r["f1"])
+            claims[k + "_f1_ci"] = "%s–%s" % (fmt(r["f1_ci"][0], 3), fmt(r["f1_ci"][1], 3))
+            claims[k + "_recall"] = fmt(r["recall"])
+            claims[k + "_precision"] = fmt(r["precision"])
+            claims[k + "_fp"] = str(r["fp"])
+            claims[k + "_fn"] = str(r["fn"])
+            claims[k + "_truth"] = str(r["truth_total"])
+        claims[sample + "_mean_depth"] = fmt(rep["alignment"]["mean_depth"], 1)
+        claims[sample + "_qc_checks"] = "%d/%d" % (sum(c["pass"] for c in rep["checks"]), len(rep["checks"]))
 
     def stratum(truth, vtype, subset):
         return next(r for r in ref["benchmark"][truth]["strata"] if r["type"] == vtype and r["subset"] == subset)
@@ -639,6 +700,7 @@ def build(run_tests):
     claims.update(depth_claims())
     claims.update(aggregation_claims())
     claims.update(cram_claims())
+    claims.update(trio_claims())
     claims.update(cohort_claims(ref, load("docs/results/cram/cram.json")["formats"]))
 
     tests = pytest_numbers(run_tests)

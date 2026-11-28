@@ -53,6 +53,7 @@ SECTIONS = [
             ("docs/PRODUCTION.md", "docs/production.html", "Производственный стек и вызыватели"),
             ("docs/METRICS.md", "docs/metrics.html", "Метрика приёмки"),
             ("docs/AGGREGATION.md", "docs/aggregation.html", "База частот"),
+            ("docs/TRIO.md", "docs/trio.html", "Трио и родство"),
             ("docs/RNASEQ.md", "docs/rnaseq.html", "RNA-seq и эталон ERCC"),
             ("docs/REPRODUCIBILITY.md", "docs/reproducibility.html", "Воспроизводимость"),
             ("CLAIMS_REGISTRY.md", "docs/claims.html", "Реестр утверждений"),
@@ -432,7 +433,7 @@ def index_page(ev, run, ctx):
         '<div class="panel"><h3>WGS</h3><ul class="flow" aria-label="Шаги WGS">'
         "<li>FASTQ</li><li>fastp</li><li>bwa-mem2</li><li>samtools</li><li>bcftools · Strelka2 · DeepVariant</li>"
         "<li>hap.py</li></ul><dl>"
-        "<dt>Эталон</dt><dd>GIAB HG002 v5.0q и v4.2.1, HG003 v4.2.1, страты GIAB v3.6</dd>"
+        "<dt>Эталон</dt><dd>GIAB HG002 v5.0q и v4.2.1, HG003 и HG004 v4.2.1, страты GIAB v3.6</dd>"
         "<dt>Данные</dt><dd>NovaSeq 6000, 2×151, %s пар ридов, %sx, chr20 2 Мб</dd>"
         "<dt>Точность</dt><dd>SNV F1 %s–%s, инделы %s–%s у трёх вызывателей</dd>"
         "<dt>Ресурсы</dt><dd>шаги вместе %s с, пик %s МБ; замер внутри шага</dd></dl></div>"
@@ -513,9 +514,10 @@ def index_page(ev, run, ctx):
                             % (c["strelka2_snp_v5_f1"], c["dv_snp_v5_f1"], c["dv_vs_strelka2_cpu_x"]),
                         ),
                         (
-                            "На втором образце точность та же",
-                            "HG003, отец HG002, тем же кодом: SNV F1 %s, инделы %s по v4.2.1; порог качества, "
-                            "настроенный на HG002, пройден без изменений." % (c["hg003_snp_f1"], c["hg003_indel_f1"]),
+                            "На родителях HG002 точность та же",
+                            "HG003 и HG004 тем же кодом: SNV F1 %s и %s, инделы %s и %s по v4.2.1; порог качества, "
+                            "настроенный на HG002, пройден без изменений."
+                            % (c["hg003_snp_f1"], c["hg004_snp_f1"], c["hg003_indel_f1"], c["hg004_indel_f1"]),
                         ),
                     ]
                 ),
@@ -618,6 +620,12 @@ def index_page(ev, run, ctx):
                             "AN — по образцам с известным генотипом",
                             "В когорте разной глубины AF гетерозигот при AN = 2N — %s, по генотипам с GQ ≥ %s — %s."
                             % (c["cohort_all_het_naive"], c["callable_gq_min"], c["cohort_all_het_honest"]),
+                        ),
+                        (
+                            "Перепутанный образец ловится по родству",
+                            "В трио HG002–HG003–HG004 файл матери под меткой отца дал φ = %s вместо ≈ 0,5; %s из %s "
+                            "менделевских ошибок — варианты, которые есть только у ребёнка."
+                            % (c["trio_swap_phi"], c["trio_errors_also_in_truth"], c["trio_calls_errors"]),
                         ),
                     ]
                 ),

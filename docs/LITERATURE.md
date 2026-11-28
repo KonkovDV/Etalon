@@ -57,6 +57,16 @@
 | The All of Us Research Program Genomics Investigators. *Genomic data in the All of Us Research Program.* Nature 2024 — [doi:10.1038/s41586-023-06957-x](https://doi.org/10.1038/s41586-023-06957-x) | 245 388 геномов, DRAGEN; совместный вызов в Genomic Variant Store, выдача в Hail VDS |
 | Genomics England. *aggV3* — [документация Research Environment](https://re-docs.genomicsengland.co.uk/aggv3/) | 138 406 образцов, DRAGEN 3.7.8; агрегация итеративным генотипированием gVCF в DRAGEN |
 
+## Трио и родство
+
+Как проверяется, что образцы не перепутаны и согласуются с родословной. Нужны для [TRIO](TRIO.md).
+
+| Источник | Что взято в работу |
+|---|---|
+| Manichaikul A. et al. *Robust relationship inference in genome-wide association studies.* Bioinformatics 2010; 26(22): 2867–2873 — [doi:10.1093/bioinformatics/btq559](https://doi.org/10.1093/bioinformatics/btq559) | оценка коэффициента родства KING-robust по числу общих гетерозигот и позиций IBS0, без частот популяции; границы степеней родства 0,354, 0,177, 0,0884, 0,0442 |
+| Pedersen B. S. et al. *Somalier: rapid relatedness estimation for cancer and germline studies using efficient genome sketches.* Genome Medicine 2020; 12: 62 — [doi:10.1186/s13073-020-00761-2](https://doi.org/10.1186/s13073-020-00761-2) | родство по отобранным частым позициям для когорты: дубликаты, перепутанные образцы, несоответствие родословной |
+| Zook J. M. et al. *Extensive sequencing of seven human genomes to characterize benchmark reference materials.* Scientific Data 2016; 3: 160025 — [doi:10.1038/sdata.2016.25](https://doi.org/10.1038/sdata.2016.25) | ашкеназское трио GIAB: HG002 (сын), HG003 (отец), HG004 (мать) — эталонные образцы из одной семьи |
+
 ## Сравнения вызывателей (контекст, не воспроизводилось)
 
 | Источник | Что говорит |

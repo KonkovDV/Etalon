@@ -1,0 +1,226 @@
+{
+ "region_bp": 1944007,
+ "samples": {
+  "HG002_giab": {
+   "vcf": "data/truth/giab_v4.2.1.vcf.gz",
+   "alleles": 2931,
+   "unknown_positions": 0
+  },
+  "HG003_giab": {
+   "vcf": "data/hg003/truth/giab_v4.2.1.vcf.gz",
+   "alleles": 3053,
+   "unknown_positions": 0
+  },
+  "HG004_giab": {
+   "vcf": "data/hg004/truth/giab_v4.2.1.vcf.gz",
+   "alleles": 3245,
+   "unknown_positions": 0
+  },
+  "HG002": {
+   "vcf": "results/run/HG002.vcf.gz",
+   "alleles": 2929,
+   "unknown_positions": 5
+  },
+  "HG003": {
+   "vcf": "results/hg004/HG004.vcf.gz",
+   "alleles": 3229,
+   "unknown_positions": 8
+  },
+  "HG004": {
+   "vcf": "results/hg004/HG004.vcf.gz",
+   "alleles": 3229,
+   "unknown_positions": 8
+  }
+ },
+ "trios": [],
+ "pairs": [
+  {
+   "a": "HG002_giab",
+   "b": "HG003_giab",
+   "sites": 3560,
+   "het_a": 1532,
+   "het_b": 1731,
+   "het_het": 702,
+   "ibs0": 0,
+   "kinship": 0.2151394422310757,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG004_giab",
+   "sites": 3815,
+   "het_a": 1532,
+   "het_b": 2226,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.2003725385843534,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG002",
+   "sites": 2938,
+   "het_a": 1530,
+   "het_b": 1534,
+   "het_het": 1523,
+   "ibs0": 4,
+   "kinship": 0.49445169712793735,
+   "ibs0_share": 0.0013614703880190605,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG003",
+   "sites": 3806,
+   "het_a": 1530,
+   "het_b": 2211,
+   "het_het": 747,
+   "ibs0": 4,
+   "kinship": 0.1975407645014702,
+   "ibs0_share": 0.0010509721492380452,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG004",
+   "sites": 3806,
+   "het_a": 1530,
+   "het_b": 2211,
+   "het_het": 747,
+   "ibs0": 4,
+   "kinship": 0.1975407645014702,
+   "ibs0_share": 0.0010509721492380452,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG004_giab",
+   "sites": 4197,
+   "het_a": 1731,
+   "het_b": 2226,
+   "het_het": 572,
+   "ibs0": 159,
+   "kinship": 0.06419004296183978,
+   "ibs0_share": 0.03788420300214439,
+   "relation": "distant"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG002",
+   "sites": 3563,
+   "het_a": 1731,
+   "het_b": 1534,
+   "het_het": 701,
+   "ibs0": 6,
+   "kinship": 0.2110260336906585,
+   "ibs0_share": 0.0016839741790625876,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG003",
+   "sites": 4185,
+   "het_a": 1730,
+   "het_b": 2211,
+   "het_het": 569,
+   "ibs0": 163,
+   "kinship": 0.06165947729002791,
+   "ibs0_share": 0.03894862604540024,
+   "relation": "distant",
+   "expected": "duplicate",
+   "ok": false
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG004",
+   "sites": 4185,
+   "het_a": 1730,
+   "het_b": 2211,
+   "het_het": 569,
+   "ibs0": 163,
+   "kinship": 0.06165947729002791,
+   "ibs0_share": 0.03894862604540024,
+   "relation": "distant"
+  },
+  {
+   "a": "HG004_giab",
+   "b": "HG002",
+   "sites": 3820,
+   "het_a": 2226,
+   "het_b": 1534,
+   "het_het": 751,
+   "ibs0": 5,
+   "kinship": 0.1970744680851064,
+   "ibs0_share": 0.0013089005235602095,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG004_giab",
+   "b": "HG003",
+   "sites": 3251,
+   "het_a": 2223,
+   "het_b": 2211,
+   "het_het": 2202,
+   "ibs0": 5,
+   "kinship": 0.494361750112765,
+   "ibs0_share": 0.0015379883112888342,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG004_giab",
+   "b": "HG004",
+   "sites": 3251,
+   "het_a": 2223,
+   "het_b": 2211,
+   "het_het": 2202,
+   "ibs0": 5,
+   "kinship": 0.494361750112765,
+   "ibs0_share": 0.0015379883112888342,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG002",
+   "b": "HG003",
+   "sites": 3798,
+   "het_a": 1532,
+   "het_b": 2211,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.20117552765161634,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002",
+   "b": "HG004",
+   "sites": 3798,
+   "het_a": 1532,
+   "het_b": 2211,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.20117552765161634,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG003",
+   "b": "HG004",
+   "sites": 3228,
+   "het_a": 2211,
+   "het_b": 2211,
+   "het_het": 2211,
+   "ibs0": 0,
+   "kinship": 0.5,
+   "ibs0_share": 0.0,
+   "relation": "duplicate",
+   "expected": "distant",
+   "ok": false
+  }
+ ],
+ "failed": [
+  "HG003_giab — HG003",
+  "HG003 — HG004"
+ ]
+}

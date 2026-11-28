@@ -1,0 +1,96 @@
+# Full run on data on GitHub-hosted runners: the reference sample HG002 goes through the
+# pipeline and the result is compared with the published reference run
+# (docs/results/reference/hashes.tsv), then run again on 2 threads and compared byte for byte.
+# Runs when the pipeline changes, weekly, and on demand. GitLab CI runs the same steps
+# on the mirror (.gitlab-ci.yml, pipeline:hg002).
+name: pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cwl/**"
+      - "docker/tools/**"
+      - "bin/**"
+      - "config/**"
+      - "scripts/run_pipeline.sh"
+      - "scripts/prepare_data.sh"
+      - "scripts/shift_coords.py"
+      - "scripts/make_job.py"
+      - "scripts/make_report.py"
+      - "scripts/render_html.py"
+      - "scripts/qc_gate.py"
+      - "scripts/check_reproducibility.sh"
+      - "scripts/check_against_reference.sh"
+      - "docs/results/reference/hashes.tsv"
+      - "Makefile"
+      - "requirements.txt"
+      - ".github/workflows/pipeline.yml"
+  schedule:
+    - cron: "41 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hg002:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Runner CPU
+        run: |
+          sed -n 's/^model name[[:space:]]*:[[:space:]]*//p' /proc/cpuinfo | head -1
+          nproc
+          if grep -qw avx512bw /proc/cpuinfo; then echo "AVX-512BW: yes"; else echo "AVX-512BW: no"; fi
+      - name: Tools image from source, with the test suites of htslib, samtools and bcftools
+        run: make image
+      - name: Data (HG002 chr20:10-12 Mb, GIAB truth sets, stratifications), checked by sha256
+        run: make data
+      - name: Run on 4 threads and the QC gate
+        run: |
+          scripts/run_pipeline.sh -o results/run threads=4
+          python3 scripts/qc_gate.py results/run/HG002.report.json --junit results/qc-junit.xml
+      - name: Same result as the published reference run
+        run: |
+          status=0
+          scripts/check_against_reference.sh results/run || status=$?
+          cat results/reference_check.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Second run on 2 threads, compared byte for byte
+        run: |
+          scripts/run_pipeline.sh -o results/run_t2 threads=2
+          status=0
+          scripts/check_reproducibility.sh results/run results/run_t2 || status=$?
+          cat results/reproducibility.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: hg002-run
+          if-no-files-found: ignore
+          path: |
+            results/run/HG002.report.html
+            results/run/HG002.report.md
+            results/run/HG002.report.json
+            results/run/HG002.step_metrics.tsv
+            results/run/HG002.vcf.gz
+            results/run/HG002.vcf.gz.tbi
+            results/run/giab_*.summary.csv
+            results/run/cwltool.log
+            results/qc-junit.xml
+            results/reference_check.md
+            results/reproducibility.md

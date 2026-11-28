@@ -1,0 +1,10 @@
+# Хеши эталонного прогона из docs/results/reference (4 потока), посчитанные так же, как в
+# scripts/check_reproducibility.sh: первые 16 знаков sha256. Свежий прогон сверяется с ними
+# командой scripts/check_against_reference.sh RUN_DIR (в CI — workflow pipeline).
+vcf_bytes	2c6adc6ca3320268
+vcf_records	1a0450051c15e5fb
+bam_records	cd23cd354499311a
+happy_giab_v5.0q	3bb840519f543e94
+happy_giab_v4.2.1	e471449791a5059e
+bam_header	336a2c2433754a68
+bam_bytes	bb9c671217417207

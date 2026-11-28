@@ -236,3 +236,37 @@ def test_card_text_keeps_a_short_label_with_its_sentence():
 
     assert build_site.first_sentence("docs/REPRODUCIBILITY.md").startswith("Цель: один и тот же вход")
     assert build_site.first_sentence("docs/SPRAVKA.md").startswith("Что проверено в проекте Etalon")
+
+
+# --------------------------------------------------------------- reference run
+def test_reference_hashes_are_those_of_the_published_reference_run():
+    """hashes.tsv is the A column of the another-machine comparison: A is the reference run."""
+    import re
+
+    names = {
+        "VCF, байты (sha256)": "vcf_bytes",
+        "VCF, записи": "vcf_records",
+        "BAM, выравнивания": "bam_records",
+        "hap.py giab_v5.0q": "happy_giab_v5.0q",
+        "hap.py giab_v4.2.1": "happy_giab_v4.2.1",
+        "BAM, заголовок": "bam_header",
+        "BAM, байты (sha256)": "bam_bytes",
+    }
+    with open(os.path.join(ROOT, "docs", "results", "reproducibility_another_machine.md"), encoding="utf-8") as fh:
+        published = {
+            names[m.group(1)]: m.group(2)
+            for m in re.finditer(r"^\| (.+?) \| `([0-9a-f]{16})` \| `[0-9a-f]{16}` \|", fh.read(), re.M)
+        }
+    with open(os.path.join(ROOT, "docs", "results", "reference", "hashes.tsv"), encoding="utf-8") as fh:
+        stored = dict(line.rstrip("\n").split("\t") for line in fh if line.strip() and not line.startswith("#"))
+    assert stored == published and len(stored) == 7
+
+
+def test_check_against_reference_stops_before_docker_on_a_missing_run(tmp_path):
+    import subprocess
+
+    script = os.path.join(ROOT, "scripts", "check_against_reference.sh")
+    missing = subprocess.run(["bash", script, str(tmp_path / "no-such-run")], capture_output=True, text=True)
+    assert missing.returncode != 0 and "docker" not in missing.stderr
+    usage = subprocess.run(["bash", script], capture_output=True, text=True)
+    assert usage.returncode == 2 and "usage" in usage.stderr

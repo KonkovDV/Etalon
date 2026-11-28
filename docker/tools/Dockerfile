@@ -79,7 +79,7 @@ ADD --checksum=sha256:112f3a3ebf3f8c2377f52d61446ead392c4a98ecf89e7629617d3ed16f
     https://github.com/bwa-mem2/bwa-mem2/releases/download/v2.3/bwa-mem2-2.3_x64-linux.tar.bz2 /src/
 # fastp from source, as in docker/fastp-isize: a git source pinned by the full commit hash of the
 # v1.4.0 tag. The official static binary came from opengene.org until the TLS certificate of that
-# site expired on 2026-11-27 and the build could no longer fetch it.
+# site expired on 2026-11-27 and the build could no longer fetch it (docs/DEBUGGING.md, D-24).
 ADD https://github.com/OpenGene/fastp.git#ee125a52fddae9d8189e13cd8a33ad04988a1351 /src/fastp
 
 WORKDIR /src

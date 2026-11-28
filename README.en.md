@@ -19,7 +19,7 @@ Data: a 2 Mb region of chr20 (genes *SNAP25*, *MKKS*, *JAG1*) sequenced on NovaS
 
 - The same calls score lower against v5.0q because it covers difficult regions that v4.2.1 excludes. Errors concentrate in tandem repeats (SNV F1 <!--ev:snp_v5_tr_f1-->0.800<!--/ev-->) and homopolymers; outside difficult regions SNV F1 is <!--ev:snp_v5_easy_f1-->0.999<!--/ev-->.
 - bcftools' consensus-based indel model (`-X illumina`, bcftools ≥ 1.20) raises indel F1 on v5.0q from <!--ev:indel_v5_f1_legacy-->0.8399<!--/ev--> to <!--ev:indel_v5_f1-->0.9081<!--/ev-->; the 95 % intervals do not overlap.
-- The VCF is byte-identical in all <!--ev:repro_comparisons-->10<!--/ev--> comparisons: 4 vs 2 threads, a repeated run, cwltool vs Toil on Slurm, an image rebuilt from scratch, a second machine behind a TLS-inspecting proxy, and all five SIMD builds of bwa-mem2 (SSE4.1 to AVX-512BW).
+- The VCF is byte-identical in all <!--ev:repro_comparisons-->11<!--/ev--> comparisons: 4 vs 2 threads, a repeated run, cwltool vs Toil on Slurm, an image rebuilt from scratch, a second machine behind a TLS-inspecting proxy, a GitHub Actions runner with fastp built from source, and all five SIMD builds of bwa-mem2 (SSE4.1 to AVX-512BW).
 
 ## Callers and the acceptance metric
 
@@ -80,7 +80,7 @@ The report is `results/run/HG002.report.html`: confidence intervals (Wilson; Mon
 - `slurm/` — sbatch for cwltool + Apptainer, Toil leader, cohort array; tested on Slurm 23.11 with slurmdbd.
 - `scripts/` — data preparation with integrity checks, reproducibility check, report, SQLite results database, evidence and claims linting, the Pages site and its browser checks.
 - `docker/fastp-isize/` — fastp 1.4.0 built from source as released and with a three-line patch: the released fastp builds its insert-size histogram in worker thread 0 only, so at 4 threads it sees <!--ev:fastp_isize_rna_share_t4-->25<!--/ev--> % of the pairs and the reported peak depends on the thread count.
-- `docs/` — a one-page summary (`SPRAVKA.md`), the vacancy page (`VACANCY.md`), a glossary (`GLOSSARY.md`), an article draft and a conference abstract (`paper/`), methodology, results, reproducibility, a debugging log of <!--ev:debug_cases-->23<!--/ev--> real issues, cluster and GitLab guides, ADRs, literature (in Russian).
+- `docs/` — a one-page summary (`SPRAVKA.md`), the vacancy page (`VACANCY.md`), a glossary (`GLOSSARY.md`), an article draft and a conference abstract (`paper/`), methodology, results, reproducibility, a debugging log of <!--ev:debug_cases-->24<!--/ev--> real issues, cluster and GitLab guides, ADRs, literature (in Russian).
 
 Limits are listed in [LIMITS.md](LIMITS.md): one WGS sample and one 2 Mb region, no GATK, RNA-seq on chr22 reads only and without a differential expression test.
 

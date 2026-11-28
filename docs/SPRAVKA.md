@@ -23,12 +23,12 @@
 | F1 инделов на v5.0q, те же вызыватели | <!--ev:bcftools_indel_v5_f1-->0.9081<!--/ev--> / <!--ev:strelka2_indel_v5_f1-->0.9383<!--/ev--> / <!--ev:dv_indel_v5_f1-->0.9430<!--/ev--> | [PRODUCTION](PRODUCTION.md) |
 | Порог F > 99,9 % проходят на v4.2.1 / на v5.0q | <!--ev:patent_pass_v421-->1<!--/ev--> из 3 / <!--ev:patent_pass_v5-->0<!--/ev--> из 3 | [METRICS](METRICS.md) |
 | Доля эталона в знаменателе F на <!--ev:depth_f145_x-->5.5<!--/ev-->x, при F = 100 % | <!--ev:depth_f145_bcftools_share_v421-->1.8<!--/ev-->–<!--ev:depth_f145_dv_share_v421-->3.5<!--/ev--> % | [METRICS](METRICS.md#f-и-глубина) |
-| VCF совпал побайтно | в <!--ev:repro_comparisons-->10<!--/ev--> сравнениях из <!--ev:repro_comparisons-->10<!--/ev--> | [REPRODUCIBILITY](REPRODUCIBILITY.md) |
+| VCF совпал побайтно | в <!--ev:repro_comparisons-->11<!--/ev--> сравнениях из <!--ev:repro_comparisons-->11<!--/ev--> | [REPRODUCIBILITY](REPRODUCIBILITY.md) |
 | RNA-seq: наклон отклика по ERCC; корреляция кратности с известной | <!--ev:rnaseq_slope_min-->0.94<!--/ev-->–<!--ev:rnaseq_slope_max-->0.99<!--/ev-->; <!--ev:rnaseq_fc_pearson-->0.984<!--/ev--> | [RNASEQ](RNASEQ.md) |
 | База частот: доля различий по ключу, которые оказались записью | <!--ev:repr_share_min-->17<!--/ev-->–<!--ev:repr_share_max-->53<!--/ev--> % | [AGGREGATION](AGGREGATION.md) |
 | AF гетерозигот в когорте разной глубины: AN = 2N / по известным генотипам | <!--ev:cohort_all_het_naive-->0.475<!--/ev--> / <!--ev:cohort_all_het_honest-->0.496<!--/ev--> | [AGGREGATION](AGGREGATION.md#an-у-кого-генотип-известен) |
 | Объём CRAM 3.1 от BAM, без потерь | <!--ev:cram_v31_share-->29<!--/ev--> % | [PRODUCTION](PRODUCTION.md#хранение-выравниваний-cram-вместо-bam) |
-| Найдено и разобрано ошибок, в том числе в чужом коде | <!--ev:debug_cases-->23<!--/ev--> | [DEBUGGING](DEBUGGING.md) |
+| Найдено и разобрано ошибок, в том числе в чужом коде | <!--ev:debug_cases-->24<!--/ev--> | [DEBUGGING](DEBUGGING.md) |
 
 ## Выводы
 

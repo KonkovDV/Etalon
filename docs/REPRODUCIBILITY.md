@@ -11,13 +11,14 @@
 | cwltool против Toil (12 задач Slurm) | да | да | да | да | да | [cwltool_vs_toil](results/reproducibility_cwltool_vs_toil.md) |
 | образ пересобран с нуля (`--no-cache`) | да | да | да | да | да | [rebuilt_image](results/reproducibility_rebuilt_image.md) |
 | другая машина: образ собран за прокси с подменой TLS, данные скачаны заново | да | да | да | да | да | [another_machine](results/reproducibility_another_machine.md) |
+| раннер GitHub Actions (AMD EPYC 9V74): образ собран на раннере, fastp из исходников, данные скачаны заново | да | да | да | да | да | [github_actions](results/reproducibility_github_actions.md) |
 | bwa-mem2: сборка AVX-512BW запущена напрямую, а не лаунчером | да | да | да | да | да | [simd_avx512bw](results/reproducibility_simd_avx512bw.md) |
 | bwa-mem2: сборка AVX2 вместо AVX-512BW | да | да | да | да | да | [simd_avx2](results/reproducibility_simd_avx2.md) |
 | bwa-mem2: сборка AVX | да | да | да | да | да | [simd_avx](results/reproducibility_simd_avx.md) |
 | bwa-mem2: сборка SSE4.2 | да | да | да | да | да | [simd_sse42](results/reproducibility_simd_sse42.md) |
 | bwa-mem2: сборка SSE4.1 | да | да | да | да | да | [simd_sse41](results/reproducibility_simd_sse41.md) |
 
-Итого <!--ev:repro_comparisons-->10<!--/ev--> сравнений, во всех VCF побайтно одинаковый (sha256 `2c6adc6ca3320268…`). Проверку делает `scripts/check_reproducibility.sh`. У неё есть отрицательные тесты: отсутствующий каталог и отсутствующий BAM дают ошибку, а не «совпадает» ([D-09](DEBUGGING.md#d-09)).
+Итого <!--ev:repro_comparisons-->11<!--/ev--> сравнений, во всех VCF побайтно одинаковый (sha256 `2c6adc6ca3320268…`). Проверку делает `scripts/check_reproducibility.sh`, а прогон на раннере GitHub с опубликованным эталоном сверяет `scripts/check_against_reference.sh` по тем же хешам из `docs/results/reference/hashes.tsv`. У первой есть отрицательные тесты: отсутствующий каталог и отсутствующий BAM дают ошибку, а не «совпадает» ([D-09](DEBUGGING.md#d-09)).
 
 ## Процессор: пять сборок bwa-mem2
 

@@ -189,7 +189,7 @@
     "cram_v31a_write_s": "14.7",
     "cram_v31a_write_x": "10",
     "cwl_tools": "19",
-    "debug_cases": "23",
+    "debug_cases": "24",
     "depth_f1000_bcftools_den_v421": "2971",
     "depth_f1000_bcftools_den_v5": "3108",
     "depth_f1000_bcftools_err_v421": "4",
@@ -663,7 +663,7 @@
     "repr_strelka2_dv_split_share": "30",
     "repr_union_norm": "3387",
     "repr_union_raw": "3370",
-    "repro_comparisons": "10",
+    "repro_comparisons": "11",
     "repro_vcf_identical": "да",
     "rnaseq_align_peak_gb_max": "1.1",
     "rnaseq_align_wall_max_s": "5.7",
@@ -860,6 +860,15 @@
       "hap.py giab_v4.2.1": true,
       "hap.py giab_v5.0q": true
     },
+    "github_actions": {
+      "BAM, байты (sha256)": true,
+      "BAM, выравнивания": true,
+      "BAM, заголовок": true,
+      "VCF, байты (sha256)": true,
+      "VCF, записи": true,
+      "hap.py giab_v4.2.1": true,
+      "hap.py giab_v5.0q": true
+    },
     "rebuilt_image": {
       "BAM, байты (sha256)": true,
       "BAM, выравнивания": true,
@@ -933,7 +942,7 @@
       "hap.py giab_v5.0q": true
     }
   },
-  "source_sha256": "824007896869c6daf92207017da547cd13308947e0f301ecf65fb9dd6a81488b",
+  "source_sha256": "a38af9181c467b232b4873ebcf2de32e1db151a12fe40169e5980702da4d2c57",
   "tests": {
     "collected": 179,
     "failed": 0,

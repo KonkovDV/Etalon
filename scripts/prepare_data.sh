@@ -19,6 +19,12 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "${HERE}/.." && pwd)"
+# Another sample on the same region: DATASET_ENV=config/dataset-hg003.env sets its own values
+# first; config/dataset.env fills in the rest (its assignments keep values that are already set).
+if [[ -n "${DATASET_ENV:-}" && "${DATASET_ENV}" != "config/dataset.env" ]]; then
+  # shellcheck source=/dev/null
+  source "${ROOT}/${DATASET_ENV}"
+fi
 # shellcheck source=../config/dataset.env
 source "${ROOT}/config/dataset.env"
 
@@ -148,8 +154,13 @@ make_truth() {  # make_truth NAME VCF_URL BED_URL
   source_row "truth/${name}.vcf.gz" "${vcf_url}" "GIAB ${name}; ${n_var} records in region"
   source_row "truth/${name}.bed" "${bed_url}" "trimmed by ${EDGE_MARGIN} bp at region ends"
 }
-make_truth giab_v5.0q  "${TRUTH_V5_VCF}"   "${TRUTH_V5_BED}"
-make_truth giab_v4.2.1 "${TRUTH_V421_VCF}" "${TRUTH_V421_BED}"
+for truth in ${TRUTHS}; do
+  case "${truth}" in
+    giab_v5.0q)  make_truth giab_v5.0q  "${TRUTH_V5_VCF}"   "${TRUTH_V5_BED}" ;;
+    giab_v4.2.1) make_truth giab_v4.2.1 "${TRUTH_V421_VCF}" "${TRUTH_V421_BED}" ;;
+    *) die "unknown truth set ${truth} in TRUTHS" ;;
+  esac
+done
 
 ########## 4. stratifications #####################################################
 fetch "${STRAT_BASE}/GRCh38-genome-stratifications-md5s.txt" "${CACHE}/strat-md5s.txt"

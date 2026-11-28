@@ -77,6 +77,37 @@ jobs:
           scripts/check_reproducibility.sh results/run results/run_t2 || status=$?
           cat results/reproducibility.md >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+      - name: Second reference sample HG003 (father of HG002), same code, GIAB v4.2.1
+        run: |
+          make data DATASET_ENV=config/dataset-hg003.env DATA_DIR=data/hg003
+          scripts/run_pipeline.sh -j cwl/jobs/hg003-chr20.yml -o results/hg003 threads=4
+          # thresholds were calibrated on HG002: reported for HG003, not enforced
+          python3 scripts/qc_gate.py results/hg003/HG003.report.json || echo "QC gate: see the report above"
+          cat results/hg003/HG003.report.md >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          import json
+          r = json.load(open("results/hg003/HG003.report.json", encoding="utf-8"))
+          brief = {
+              "sample": r["sample"],
+              "mean_depth": r["alignment"]["mean_depth"],
+              "ts_tv": r["calls"]["ts_tv"],
+              "checks": [[c.get("name"), c.get("pass")] for c in r.get("checks", [])],
+              "summary": {t: b["summary"] for t, b in r["benchmark"].items()},
+          }
+          print(json.dumps(brief, indent=1, ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: hg003-run
+          if-no-files-found: ignore
+          path: |
+            results/hg003/HG003.report.html
+            results/hg003/HG003.report.md
+            results/hg003/HG003.report.json
+            results/hg003/HG003.step_metrics.tsv
+            results/hg003/giab_*.summary.csv
+            results/hg003/giab_*.extended.csv
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:

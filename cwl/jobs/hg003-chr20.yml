@@ -1,0 +1,39 @@
+# Job file for cwl/workflows/mini-wgs.cwl on HG003, the second reference sample:
+#   make data DATASET_ENV=config/dataset-hg003.env DATA_DIR=data/hg003
+#   scripts/run_pipeline.sh -j cwl/jobs/hg003-chr20.yml -o results/hg003
+# The workflow and its code are the same as for HG002; only the sample, the reads and
+# the truth set differ. Paths are relative to this file.
+sample: HG003
+threads: 4
+
+reads_1:
+  class: File
+  location: ../../data/hg003/reads/HG003_R1.fastq.gz
+  format: http://edamontology.org/format_1930
+reads_2:
+  class: File
+  location: ../../data/hg003/reads/HG003_R2.fastq.gz
+  format: http://edamontology.org/format_1930
+
+reference:
+  class: File
+  location: ../../data/hg003/ref/ref.fa
+  format: http://edamontology.org/format_1929
+
+# GIAB v4.2.1 is the benchmark that exists for HG003.
+truth_names: [giab_v4.2.1]
+truth_vcfs:
+  - {class: File, location: ../../data/hg003/truth/giab_v4.2.1.vcf.gz}
+truth_beds:
+  - {class: File, location: ../../data/hg003/truth/giab_v4.2.1.bed}
+
+stratification:
+  class: Directory
+  location: ../../data/hg003/strat
+
+# The thresholds were calibrated on HG002: for HG003 the gate is reported, not enforced.
+qc_thresholds:
+  class: File
+  location: ../../config/qc_thresholds.json
+
+mpileup_profile: illumina

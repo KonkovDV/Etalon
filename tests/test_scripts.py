@@ -270,3 +270,22 @@ def test_check_against_reference_stops_before_docker_on_a_missing_run(tmp_path):
     assert missing.returncode != 0 and "docker" not in missing.stderr
     usage = subprocess.run(["bash", script], capture_output=True, text=True)
     assert usage.returncode == 2 and "usage" in usage.stderr
+
+
+def test_hg003_job_reads_its_own_dataset():
+    """The HG003 job file and config/dataset-hg003.env name the same sample, truth sets and data directory."""
+    import re
+
+    from ruamel.yaml import YAML
+
+    with open(os.path.join(ROOT, "config", "dataset-hg003.env"), encoding="utf-8") as fh:
+        values = dict(re.findall(r'^: "\$\{(\w+):=([^}$]*)\}"', fh.read(), re.M))
+    with open(os.path.join(ROOT, "cwl", "jobs", "hg003-chr20.yml"), encoding="utf-8") as fh:
+        job = YAML(typ="safe").load(fh)
+    assert job["sample"] == values["SAMPLE"] == "HG003"
+    assert job["truth_names"] == values["TRUTHS"].split() == ["giab_v4.2.1"]
+    data_dir = "../../%s/" % values["DATA_DIR"]
+    files = [job["reads_1"], job["reads_2"], job["reference"], job["stratification"]]
+    files += job["truth_vcfs"] + job["truth_beds"]
+    assert all(f["location"].startswith(data_dir) for f in files)
+    assert make_job.main([os.path.join(ROOT, "cwl", "jobs", "hg003-chr20.yml")]) == 0

@@ -7,6 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/KonkovDV/Etalon/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/KonkovDV/Etalon/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/KonkovDV/Etalon/actions/workflows/pipeline.yml"><img alt="Прогон HG002 на данных" src="https://github.com/KonkovDV/Etalon/actions/workflows/pipeline.yml/badge.svg?branch=main"></a>
   <img alt="CWL v1.2" src="https://img.shields.io/badge/CWL-v1.2-7a3e9d">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-pinned%20by%20digest-2496ED?logo=docker&logoColor=white">
   <img alt="Slurm" src="https://img.shields.io/badge/Slurm-sbatch%20%C2%B7%20Toil%20%C2%B7%20array-4b8bbe">

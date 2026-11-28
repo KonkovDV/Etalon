@@ -10,6 +10,9 @@ FASTP_ISIZE_IMAGE ?= hg002-mini/fastp-isize:1.4.0
 HAPPY_IMAGE  ?= quay.io/biocontainers/hap.py@sha256:d63b963a6cb01b4830393b22369e7b91d298e4156dde353739e74e4cfa4f96d0
 THREADS      ?= 4
 OUT          ?= results/run
+# dataset of `make data`: config/dataset.env is HG002; config/dataset-hg003.env with DATA_DIR=data/hg003 is HG003
+DATASET_ENV  ?= config/dataset.env
+DATA_DIR     ?= data
 RNASEQ_OUT   ?= results/rnaseq
 # Subread source (SourceForge): fetched by scripts/fetch_source.sh, not by ADD (D-19)
 SUBREAD_SHA256 := 6392d7c66831cdd767e58251892a79a51b6fab8ed0ba9671ad5e85ff1ab01eaa
@@ -49,10 +52,10 @@ image: ## build the tools image from source (htslib/samtools/bcftools + their te
 	docker pull $(HAPPY_IMAGE)
 
 .PHONY: data
-data: ## download the HG002 region, GIAB truth sets and stratifications into data/
+data: ## download the HG002 region, GIAB truth sets and stratifications into data/ (DATASET_ENV, DATA_DIR for another sample)
 	docker run --rm $(DOCKER_RUN_OPTS) -u $$(id -u):$$(id -g) -v "$$PWD":/work -w /work \
-	  $(TOOLS_IMAGE) scripts/prepare_data.sh
-	(cd data && sha256sum -c --quiet MANIFEST.sha256) && echo "data verified"
+	  -e DATASET_ENV=$(DATASET_ENV) -e DATA_DIR=$(DATA_DIR) $(TOOLS_IMAGE) scripts/prepare_data.sh
+	(cd $(DATA_DIR) && sha256sum -c --quiet MANIFEST.sha256) && echo "data verified"
 
 .PHONY: run
 run: ## run the CWL workflow -> $(OUT)/HG002.report.html

@@ -134,6 +134,37 @@ aggregation: ## frequency database: variant representation across callers and AN
 	python3 scripts/callable_sites.py results/depth \
 	  --json docs/results/aggregation/callable.json --md docs/results/aggregation/callable.md
 
+TRIO_OUT ?= results/trio
+TRIO_INPUTS = --ref data/ref/ref.fa \
+  --vcf HG002_giab=data/truth/giab_v4.2.1.vcf.gz --vcf HG003_giab=data/hg003/truth/giab_v4.2.1.vcf.gz \
+  --vcf HG004_giab=data/hg004/truth/giab_v4.2.1.vcf.gz \
+  --bed data/truth/giab_v4.2.1.bed --bed data/hg003/truth/giab_v4.2.1.bed --bed data/hg004/truth/giab_v4.2.1.bed
+
+.PHONY: trio
+trio: ## trio HG002/HG003/HG004: Mendelian errors and KING kinship; a swapped file must be caught (after make data run) -> $(TRIO_OUT)
+	for s in hg003 hg004; do
+	  [ -s data/$$s/MANIFEST.sha256 ] || $(MAKE) data DATASET_ENV=config/dataset-$$s.env DATA_DIR=data/$$s
+	  [ -s results/$$s/$${s^^}.vcf.gz ] || scripts/run_pipeline.sh -j cwl/jobs/$$s-chr20.yml -o results/$$s threads=$(THREADS)
+	done
+	# in the tools image: samtools counts the reads at every Mendelian error
+	docker run --rm $(DOCKER_RUN_OPTS) -u $$(id -u):$$(id -g) -v "$$PWD":/work -w /work $(TOOLS_IMAGE) \
+	  python3 scripts/trio_check.py $(TRIO_INPUTS) \
+	  --vcf HG002=$(OUT)/HG002.vcf.gz --vcf HG003=results/hg003/HG003.vcf.gz --vcf HG004=results/hg004/HG004.vcf.gz \
+	  --bam HG002=$(OUT)/HG002.bam --bam HG003=results/hg003/HG003.bam --bam HG004=results/hg004/HG004.bam \
+	  --trio HG002,HG003,HG004 --trio HG002_giab,HG003_giab,HG004_giab \
+	  --truth HG002=HG002_giab --truth HG003=HG003_giab --truth HG004=HG004_giab \
+	  --expect HG002,HG002_giab=duplicate --expect HG003,HG003_giab=duplicate --expect HG004,HG004_giab=duplicate \
+	  --expect HG002,HG003=parent-offspring --expect HG002,HG004=parent-offspring --expect HG003,HG004=distant \
+	  --md $(TRIO_OUT)/trio.md --json $(TRIO_OUT)/trio.json
+	# negative control: the mother's calls under the father's label must fail the check
+	if python3 scripts/trio_check.py $(TRIO_INPUTS) \
+	  --vcf HG002=$(OUT)/HG002.vcf.gz --vcf HG003=results/hg004/HG004.vcf.gz --vcf HG004=results/hg004/HG004.vcf.gz \
+	  --expect HG003,HG003_giab=duplicate --expect HG003,HG004=distant \
+	  --md $(TRIO_OUT)/swap.md --json $(TRIO_OUT)/swap.json > /dev/null; then
+	  echo "trio: a swapped file was not caught" >&2; exit 1
+	fi
+	echo "trio: the swapped file is caught, see $(TRIO_OUT)/swap.md"
+
 .PHONY: db
 db: ## load result directories into results/results.sqlite and print the summary
 	python3 scripts/results_db.py ingest $$(ls -d results/*/ | grep -v '\.work/$$')

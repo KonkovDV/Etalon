@@ -272,20 +272,25 @@ def test_check_against_reference_stops_before_docker_on_a_missing_run(tmp_path):
     assert usage.returncode == 2 and "usage" in usage.stderr
 
 
-def test_hg003_job_reads_its_own_dataset():
-    """The HG003 job file and config/dataset-hg003.env name the same sample, truth sets and data directory."""
+@pytest.mark.parametrize("sample", ["hg003", "hg004"])
+def test_parent_job_reads_its_own_dataset(sample):
+    """The job file and config/dataset-<sample>.env of a parent of HG002 name the same sample,
+    truth sets and data directory, and the reads and the truth set are those of that sample."""
     import re
 
     from ruamel.yaml import YAML
 
-    with open(os.path.join(ROOT, "config", "dataset-hg003.env"), encoding="utf-8") as fh:
-        values = dict(re.findall(r'^: "\$\{(\w+):=([^}$]*)\}"', fh.read(), re.M))
-    with open(os.path.join(ROOT, "cwl", "jobs", "hg003-chr20.yml"), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "config", "dataset-%s.env" % sample), encoding="utf-8") as fh:
+        text = fh.read()
+    values = dict(re.findall(r'^: "\$\{(\w+):=([^}$]*)\}"', text, re.M))
+    with open(os.path.join(ROOT, "cwl", "jobs", "%s-chr20.yml" % sample), encoding="utf-8") as fh:
         job = YAML(typ="safe").load(fh)
-    assert job["sample"] == values["SAMPLE"] == "HG003"
+    assert job["sample"] == values["SAMPLE"] == sample.upper()
     assert job["truth_names"] == values["TRUTHS"].split() == ["giab_v4.2.1"]
+    assert "/%s." % sample.upper() in values["READS_BAM_URL"]
+    assert re.search(r"^GIAB_%s=.*/%s_NA\d+_(father|mother)$" % (sample.upper(), sample.upper()), text, re.M)
     data_dir = "../../%s/" % values["DATA_DIR"]
     files = [job["reads_1"], job["reads_2"], job["reference"], job["stratification"]]
     files += job["truth_vcfs"] + job["truth_beds"]
     assert all(f["location"].startswith(data_dir) for f in files)
-    assert make_job.main([os.path.join(ROOT, "cwl", "jobs", "hg003-chr20.yml")]) == 0
+    assert make_job.main([os.path.join(ROOT, "cwl", "jobs", "%s-chr20.yml" % sample)]) == 0

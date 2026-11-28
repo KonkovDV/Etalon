@@ -19,7 +19,7 @@
 
 | № | Утверждение | Как воспроизвести | Граница |
 |---|---|---|---|
-| C-06 | VCF побайтно одинаковый во всех <!--ev:repro_comparisons-->11<!--/ev--> сравнениях: 4 и 2 потока, повторный запуск, cwltool и Toil на Slurm, образ, пересобранный с нуля, другая машина за прокси с подменой TLS, раннер GitHub Actions (AMD EPYC, fastp из исходников), пять сборок bwa-mem2 под разные наборы инструкций (SSE4.1…AVX-512BW) | `make repro`; `scripts/run_pipeline.sh bwa_simd=sse41`; `.github/workflows/pipeline.yml`; отчёты `docs/results/reproducibility_*.md` | машины x86-64 с AVX-512; сжатие (libdeflate) на CPU без AVX-512 не проверялось |
+| C-06 | VCF побайтно одинаковый во всех <!--ev:repro_comparisons-->12<!--/ev--> сравнениях: 4 и 2 потока, повторный запуск, cwltool и Toil на Slurm, образ, пересобранный с нуля, другая машина за прокси с подменой TLS, два раннера GitHub Actions (AMD EPYC и Intel Xeon, fastp из исходников), пять сборок bwa-mem2 под разные наборы инструкций (SSE4.1…AVX-512BW) | `make repro`; `scripts/run_pipeline.sh bwa_simd=sse41`; `.github/workflows/pipeline.yml`; отчёты `docs/results/reproducibility_*.md` | машины x86-64 с AVX-512; сжатие (libdeflate) на CPU без AVX-512 не проверялось |
 | C-07 | При одинаковом числе потоков побайтно одинаковый и BAM | `docs/results/reproducibility_same_threads.md` | при разном числе потоков отличается только `@PG` с `-t N` |
 | C-08 | Образ собирается из исходников с тестами: htslib <!--ev:htslib_tests_passed-->364<!--/ev-->/<!--ev:htslib_tests_total-->364<!--/ev-->, samtools <!--ev:samtools_tests_passed-->1020<!--/ev--> пройдено и <!--ev:samtools_tests_failed-->0<!--/ev--> ошибок, bcftools <!--ev:bcftools_tests_passed-->2538<!--/ev-->/<!--ev:bcftools_tests_total-->2538<!--/ev--> | `make image` (`RUN_TESTS=1`), `docs/results/build_tests.txt` | на snapshot Debian 20261123 |
 | C-09 | Данные проверены: участок референса совпадает с UCSC hg38 побайтно, все REF-аллели эталонов — с референсом, стратификации — по MD5 релиза | `make data` (останавливается при расхождении) | проверка на момент подготовки |
@@ -37,7 +37,7 @@
 
 | № | Утверждение | Как воспроизвести | Граница |
 |---|---|---|---|
-| C-14 | <!--ev:unit_tests-->179<!--/ev--> автотестов проходят, пропусков нет; в их числе статические проверки CWL на правила воспроизводимости | `make test` | тесты не запускают контейнеры; полный прогон — задание `pipeline:hg002` |
+| C-14 | <!--ev:unit_tests-->186<!--/ev--> автотестов проходят, пропусков нет; в их числе статические проверки CWL на правила воспроизводимости | `make test` | тесты не запускают контейнеры; полный прогон — задание `pipeline:hg002` |
 | C-15 | <!--ev:cwl_tools-->19<!--/ev--> инструментов CWL v1.2, все проходят `cwltool --validate` | `make lint` | |
 
 ## Вызыватели и метрика приёмки

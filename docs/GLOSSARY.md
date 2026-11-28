@@ -88,4 +88,4 @@
 | Apptainer | контейнеры для общих кластеров без демона с правами root | запуск на узлах Slurm ([CLUSTER](CLUSTER.md)) |
 | Slurm | планировщик задач вычислительного кластера: sbatch, массивы задач, учёт sacct | три способа запуска ([C-12](../CLAIMS_REGISTRY.md)) |
 | CI | автоматические проверки на каждый коммит | GitHub Actions и GitLab CI |
-| Побайтная воспроизводимость | повторный прогон даёт файл с тем же sha256 | VCF совпал в <!--ev:repro_comparisons-->11<!--/ev--> сравнениях из <!--ev:repro_comparisons-->11<!--/ev--> ([REPRODUCIBILITY](REPRODUCIBILITY.md)) |
+| Побайтная воспроизводимость | повторный прогон даёт файл с тем же sha256 | VCF совпал в <!--ev:repro_comparisons-->12<!--/ev--> сравнениях из <!--ev:repro_comparisons-->12<!--/ev--> ([REPRODUCIBILITY](REPRODUCIBILITY.md)) |

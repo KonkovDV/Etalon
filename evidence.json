@@ -679,7 +679,7 @@
     "repr_strelka2_dv_split_share": "30",
     "repr_union_norm": "3387",
     "repr_union_raw": "3370",
-    "repro_comparisons": "11",
+    "repro_comparisons": "12",
     "repro_vcf_identical": "да",
     "rnaseq_align_peak_gb_max": "1.1",
     "rnaseq_align_wall_max_s": "5.7",
@@ -834,7 +834,7 @@
     "total_cpu_s": "66",
     "total_wall_s": "40",
     "ts_tv": "2.19",
-    "unit_tests": "179"
+    "unit_tests": "186"
   },
   "cwl_tools": [
     "bam-finalize.cwl",
@@ -877,6 +877,15 @@
       "hap.py giab_v5.0q": true
     },
     "github_actions": {
+      "BAM, байты (sha256)": true,
+      "BAM, выравнивания": true,
+      "BAM, заголовок": true,
+      "VCF, байты (sha256)": true,
+      "VCF, записи": true,
+      "hap.py giab_v4.2.1": true,
+      "hap.py giab_v5.0q": true
+    },
+    "github_actions_intel": {
       "BAM, байты (sha256)": true,
       "BAM, выравнивания": true,
       "BAM, заголовок": true,
@@ -958,14 +967,14 @@
       "hap.py giab_v5.0q": true
     }
   },
-  "source_sha256": "10e5d0aa99bfca5e1300648564418380085fe2c4fd69dea8d4304ac47219c18f",
+  "source_sha256": "4a18da2bc09008ef0e8b2aba88cc901bc972dcc23bbb11dd150f6e01204f29a9",
   "tests": {
-    "collected": 179,
+    "collected": 186,
     "failed": 0,
-    "passed": 179,
+    "passed": 186,
     "ran": true,
     "returncode": 0,
-    "summary": "179 passed in 5.92s"
+    "summary": "186 passed in 6.09s"
   },
   "versions": {
     "bcftools": "1.25",

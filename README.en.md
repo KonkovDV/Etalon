@@ -19,7 +19,7 @@ Data: a 2 Mb region of chr20 (genes *SNAP25*, *MKKS*, *JAG1*) sequenced on NovaS
 
 - The same calls score lower against v5.0q because it covers difficult regions that v4.2.1 excludes. Errors concentrate in tandem repeats (SNV F1 <!--ev:snp_v5_tr_f1-->0.800<!--/ev-->) and homopolymers; outside difficult regions SNV F1 is <!--ev:snp_v5_easy_f1-->0.999<!--/ev-->.
 - bcftools' consensus-based indel model (`-X illumina`, bcftools ≥ 1.20) raises indel F1 on v5.0q from <!--ev:indel_v5_f1_legacy-->0.8399<!--/ev--> to <!--ev:indel_v5_f1-->0.9081<!--/ev-->; the 95 % intervals do not overlap.
-- The VCF is byte-identical in all <!--ev:repro_comparisons-->11<!--/ev--> comparisons: 4 vs 2 threads, a repeated run, cwltool vs Toil on Slurm, an image rebuilt from scratch, a second machine behind a TLS-inspecting proxy, a GitHub Actions runner with fastp built from source, and all five SIMD builds of bwa-mem2 (SSE4.1 to AVX-512BW).
+- The VCF is byte-identical in all <!--ev:repro_comparisons-->12<!--/ev--> comparisons: 4 vs 2 threads, a repeated run, cwltool vs Toil on Slurm, an image rebuilt from scratch, a second machine behind a TLS-inspecting proxy, two GitHub Actions runners (AMD and Intel) with fastp built from source, and all five SIMD builds of bwa-mem2 (SSE4.1 to AVX-512BW).
 
 ## Callers and the acceptance metric
 

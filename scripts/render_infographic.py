@@ -194,7 +194,7 @@ def pipeline_svg(ev, ref, theme):
             52,
             y2 + 48,
             "VCF побайтно одинаковый в %s сравнениях: 4 и 2 потока · повтор · Toil на Slurm · "
-            "новый образ · две другие машины · пять сборок bwa-mem2" % c["repro_comparisons"],
+            "новый образ · три другие машины · пять сборок bwa-mem2" % c["repro_comparisons"],
             13.5,
             "ink",
             t=t,

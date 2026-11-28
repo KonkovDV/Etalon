@@ -1,6 +1,8 @@
 # Full run on data on GitHub-hosted runners: the reference sample HG002 goes through the
 # pipeline and the result is compared with the published reference run
 # (docs/results/reference/hashes.tsv), then run again on 2 threads and compared byte for byte.
+# Its parents HG003 and HG004 go through the same code, and the trio check compares the three
+# (Mendelian errors, kinship) and must catch a deliberately swapped file.
 # Runs when the pipeline changes, weekly, and on demand. GitLab CI runs the same steps
 # on the mirror (.gitlab-ci.yml, pipeline:hg002).
 name: pipeline
@@ -22,6 +24,8 @@ on:
       - "scripts/qc_gate.py"
       - "scripts/check_reproducibility.sh"
       - "scripts/check_against_reference.sh"
+      - "scripts/trio_check.py"
+      - "scripts/concordance.py"
       - "docs/results/reference/hashes.tsv"
       - "Makefile"
       - "requirements.txt"
@@ -84,18 +88,16 @@ jobs:
           # thresholds were calibrated on HG002: reported for HG003, not enforced
           python3 scripts/qc_gate.py results/hg003/HG003.report.json || echo "QC gate: see the report above"
           cat results/hg003/HG003.report.md >> "$GITHUB_STEP_SUMMARY"
-          python3 - <<'PY'
-          import json
-          r = json.load(open("results/hg003/HG003.report.json", encoding="utf-8"))
-          brief = {
-              "sample": r["sample"],
-              "mean_depth": r["alignment"]["mean_depth"],
-              "ts_tv": r["calls"]["ts_tv"],
-              "checks": [[c.get("name"), c.get("pass")] for c in r.get("checks", [])],
-              "summary": {t: b["summary"] for t, b in r["benchmark"].items()},
-          }
-          print(json.dumps(brief, indent=1, ensure_ascii=False))
-          PY
+      - name: Third reference sample HG004 (mother of HG002), same code, GIAB v4.2.1
+        run: |
+          make data DATASET_ENV=config/dataset-hg004.env DATA_DIR=data/hg004
+          scripts/run_pipeline.sh -j cwl/jobs/hg004-chr20.yml -o results/hg004 threads=4
+          python3 scripts/qc_gate.py results/hg004/HG004.report.json || echo "QC gate: see the report above"
+          cat results/hg004/HG004.report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Trio check, Mendelian errors and kinship; a swapped file must be caught
+        run: |
+          make trio
+          cat results/trio/trio.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:
@@ -106,8 +108,30 @@ jobs:
             results/hg003/HG003.report.md
             results/hg003/HG003.report.json
             results/hg003/HG003.step_metrics.tsv
+            results/hg003/HG003.vcf.gz
+            results/hg003/HG003.vcf.gz.tbi
             results/hg003/giab_*.summary.csv
             results/hg003/giab_*.extended.csv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: hg004-run
+          if-no-files-found: ignore
+          path: |
+            results/hg004/HG004.report.html
+            results/hg004/HG004.report.md
+            results/hg004/HG004.report.json
+            results/hg004/HG004.step_metrics.tsv
+            results/hg004/HG004.vcf.gz
+            results/hg004/HG004.vcf.gz.tbi
+            results/hg004/giab_*.summary.csv
+            results/hg004/giab_*.extended.csv
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: trio
+          if-no-files-found: ignore
+          path: results/trio/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:

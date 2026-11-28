@@ -346,7 +346,7 @@ def index_page(ev, run, ctx):
         + metric(
             "%s из %s" % (c["repro_comparisons"], c["repro_comparisons"]),
             "VCF совпал побайтно",
-            "другое число потоков, Toil на Slurm, пересобранный образ, две другие машины, пять сборок bwa-mem2",
+            "другое число потоков, Toil на Slurm, пересобранный образ, три другие машины, пять сборок bwa-mem2",
             "docs/reproducibility.html",
         )
         + metric(
@@ -677,7 +677,7 @@ def index_page(ev, run, ctx):
         (
             "docs/reproducibility.html",
             "VCF совпал в %s сравнениях из %s" % (c["repro_comparisons"], c["repro_comparisons"]),
-            "Потоки, Toil на Slurm, пересобранный образ, другая машина за прокси, раннер GitHub Actions, "
+            "Потоки, Toil на Slurm, пересобранный образ, другая машина за прокси, два раннера GitHub Actions, "
             "пять сборок bwa-mem2.",
             "Воспроизводимость",
         ),

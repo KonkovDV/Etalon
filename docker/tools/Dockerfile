@@ -3,7 +3,8 @@
 # hg002-mini-wgs / tools image
 #
 #   htslib, samtools, bcftools  -> compiled from release tarballs (sha256-verified)
-#   bwa-mem2, fastp             -> official x86-64 release binaries (sha256-verified)
+#   fastp                       -> compiled from the v1.4.0 tag, pinned by its full commit hash
+#   bwa-mem2                    -> official x86-64 release binaries (sha256-verified)
 #   python3                     -> runtime for bin/measure.py and report scripts
 #
 # Reproducibility decisions:
@@ -63,6 +64,7 @@ RUN --mount=type=secret,id=extra_ca,mode=0444 \
       build-essential autoconf automake perl \
       zlib1g-dev libbz2-dev liblzma-dev libdeflate-dev \
       libcurl4-openssl-dev libssl-dev libncurses-dev \
+      pkg-config libisal-dev libhwy-dev \
       bzip2 ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
@@ -75,8 +77,10 @@ ADD --checksum=sha256:f96e583d2315998645bb56756f1c8f230c489512db2655b0f623198ebc
     https://github.com/samtools/bcftools/releases/download/${BCFTOOLS_VERSION}/bcftools-${BCFTOOLS_VERSION}.tar.bz2 /src/
 ADD --checksum=sha256:112f3a3ebf3f8c2377f52d61446ead392c4a98ecf89e7629617d3ed16f4e73cb \
     https://github.com/bwa-mem2/bwa-mem2/releases/download/v2.3/bwa-mem2-2.3_x64-linux.tar.bz2 /src/
-ADD --checksum=sha256:e56c3218b76cc1d6d8a7a32315fa6a41407f5d271fe561fc62cee15941190844 --chmod=755 \
-    https://opengene.org/fastp/fastp.1.4.0 /opt/bin/fastp
+# fastp from source, as in docker/fastp-isize: a git source pinned by the full commit hash of the
+# v1.4.0 tag. The official static binary came from opengene.org until the TLS certificate of that
+# site expired on 2026-11-27 and the build could no longer fetch it.
+ADD https://github.com/OpenGene/fastp.git#ee125a52fddae9d8189e13cd8a33ad04988a1351 /src/fastp
 
 WORKDIR /src
 
@@ -110,6 +114,10 @@ RUN ./configure --prefix=/opt/hts --with-htslib=/opt/hts \
  && make -j"$(nproc)" \
  && if [ "${RUN_TESTS}" = "1" ]; then make test; fi \
  && make install
+
+WORKDIR /src/fastp
+RUN make -j"$(nproc)" \
+ && install -D -m 755 fastp /opt/bin/fastp
 
 # bwa-mem2 ships one launcher + one binary per SIMD level; the launcher picks the
 # best one for the CPU at run time (sse41 / sse42 / avx / avx2 / avx512bw).
@@ -155,7 +163,7 @@ RUN --mount=type=secret,id=extra_ca,mode=0444 \
  && echo 'Acquire::Retries "5";'               >> /etc/apt/apt.conf.d/99snapshot \
  && apt-get "${apt_opts[@]}" update \
  && apt-get "${apt_opts[@]}" install -y --no-install-recommends \
-      zlib1g libbz2-1.0 liblzma5 libdeflate0 libcurl4t64 libssl3t64 \
+      zlib1g libbz2-1.0 liblzma5 libdeflate0 libcurl4t64 libssl3t64 libisal2 libhwy1t64 \
       ca-certificates curl python3 procps \
  && rm -rf /var/lib/apt/lists/*
 

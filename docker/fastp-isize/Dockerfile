@@ -7,8 +7,8 @@
 #   /opt/fastp/bin/fastp.release   tag v1.4.0, commit ee125a5, unchanged
 #   /opt/fastp/bin/fastp.patched   the same commit + fastp-1.4.0-isize-all-threads.patch
 #
-# The pipeline does not use this image: it keeps the official fastp binary of the
-# tools image. This one exists only for scripts/check_fastp_isize.sh.
+# The pipeline does not use this image: the tools image builds the same commit without
+# the patch. This one exists only for scripts/check_fastp_isize.sh.
 #
 # Build: make fastp-isize-image   (behind a TLS-inspecting proxy: EXTRA_CA=/path/to/ca.pem)
 

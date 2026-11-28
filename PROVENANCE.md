@@ -28,7 +28,7 @@
 | Пакеты Debian | snapshot `20261123T000000Z` (дата сборки базового образа) | `snapshot.debian.org` | подписи apt |
 | htslib, samtools, bcftools | 1.25 | сборка из релизных тарболов | `ADD --checksum=sha256`, `make test` всех трёх при сборке |
 | bwa-mem2 | 2.3 (бинарник сообщает 2.2.1, см. [D-03](docs/DEBUGGING.md#d-03)) | релизный архив x86-64 | `ADD --checksum=sha256` |
-| fastp | 1.4.0 | статический бинарник opengene.org | `ADD --checksum=sha256` |
+| fastp | 1.4.0, коммит `ee125a52` | сборка из исходников по полному хешу коммита тега v1.4.0, как в образе проверки D-23; до 28.11.2026 — статический бинарник opengene.org | хеш коммита git |
 | hap.py | 0.3.15 | `quay.io/biocontainers/hap.py@sha256:d63b963a…` | digest |
 | Strelka2 | 2.9.10 | `quay.io/biocontainers/strelka@sha256:0fb1a07c…` | digest |
 | DeepVariant | 1.10.0 | `google/deepvariant@sha256:962e5a83…` | digest |

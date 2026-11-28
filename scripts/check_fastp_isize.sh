@@ -4,7 +4,8 @@
 #   scripts/check_fastp_isize.sh [REPORT]        # default: results/fastp_isize_threads.md
 #
 # Runs three fastp 1.4.0 binaries on the same read pairs with 1-4 worker threads:
-#   official   the release binary of the tools image (opengene.org, sha256-pinned)
+#   official   fastp of the tools image: the opengene.org release binary when
+#              docs/results/fastp_isize_threads.md was made, the v1.4.0 commit built from source since 2026-11-28
 #   release    built from tag v1.4.0 (image hg002-mini/fastp-isize:1.4.0)
 #   patched    the same source + docker/fastp-isize/fastp-1.4.0-isize-all-threads.patch
 # and records, per run: pairs that entered the histogram, its peak, a hash of the

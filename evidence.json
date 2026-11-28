@@ -818,7 +818,7 @@
     "total_cpu_s": "66",
     "total_wall_s": "40",
     "ts_tv": "2.19",
-    "unit_tests": "168"
+    "unit_tests": "178"
   },
   "cwl_tools": [
     "bam-finalize.cwl",
@@ -933,14 +933,14 @@
       "hap.py giab_v5.0q": true
     }
   },
-  "source_sha256": "36e1748d0514fa1f9161f9c4a40e679b13750c3694f8a5230a3d914422cb3ebf",
+  "source_sha256": "1b75d8a6a51f89dcb271cd8319cab5c82f3bb45205d46aebc045343a09c6d60c",
   "tests": {
-    "collected": 168,
+    "collected": 178,
     "failed": 0,
-    "passed": 168,
+    "passed": 178,
     "ran": true,
     "returncode": 0,
-    "summary": "168 passed in 5.71s"
+    "summary": "178 passed in 6.07s"
   },
   "versions": {
     "bcftools": "1.25",

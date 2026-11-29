@@ -578,6 +578,30 @@ def trio_claims():
     return claims
 
 
+def contamination_claims():
+    """Ключи калибровки оценки примеси (make contamination): смеси HG003 и HG004, фон, контроль."""
+    res = {r["sample"]: r for r in load("docs/results/contamination/contamination.json")["results"]}
+    claims = {}
+    mixes = [r for r in res.values() if r.get("expected")]
+    for r in mixes:
+        tag = "contam_%d" % round(100 * r["expected"]["fraction"])
+        claims[tag + "_added"] = fmt(100 * r["expected"]["fraction"], 2)
+        claims[tag + "_found"] = fmt(100 * r["expected"]["added"], 2)
+        snp = r["accuracy"]["giab_v4.2.1"]["SNP"]
+        claims[tag + "_snp_f1"] = fmt(snp["f1"])
+    claims["contam_mixes_ok"] = "%d/%d" % (sum(r["expected"]["ok"] for r in mixes), len(mixes))
+    claims["contam_err_max_pp"] = fmt(
+        max(abs(r["expected"]["added"] - r["expected"]["fraction"]) for r in mixes) * 100, 2
+    )
+    pure = [r for r in res.values() if not r.get("expected")]
+    bg = [max(c["estimate"] for c in r["candidates"]) for r in pure]
+    claims["contam_bg_min"] = fmt(100 * min(bg), 1)
+    claims["contam_bg_max"] = fmt(100 * max(bg), 1)
+    claims["contam_control_max"] = fmt(100 * max(r["control"]["rate"] for r in res.values()), 3)
+    claims["contam_hg003_snp_f1"] = fmt(res["HG003"]["accuracy"]["giab_v4.2.1"]["SNP"]["f1"])
+    return claims
+
+
 def cohort_claims(ref, cram_formats, cohort=COHORT_120K):
     """Нижние оценки для когорты геномов 30x: CPU-часы и объём BAM и CRAM 3.1.
 
@@ -701,6 +725,7 @@ def build(run_tests):
     claims.update(aggregation_claims())
     claims.update(cram_claims())
     claims.update(trio_claims())
+    claims.update(contamination_claims())
     claims.update(cohort_claims(ref, load("docs/results/cram/cram.json")["formats"]))
 
     tests = pytest_numbers(run_tests)

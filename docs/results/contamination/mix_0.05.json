@@ -1,0 +1,21 @@
+{
+ "main": [
+  "data/hg003/reads/HG003_R1.fastq.gz",
+  "data/hg003/reads/HG003_R2.fastq.gz"
+ ],
+ "other": [
+  "data/hg004/reads/HG004_R1.fastq.gz",
+  "data/hg004/reads/HG004_R2.fastq.gz"
+ ],
+ "fraction_requested": 0.05,
+ "seed": 20261129,
+ "pairs_main_input": 266482,
+ "pairs_other_input": 260593,
+ "pairs_main": 253082,
+ "pairs_other": 13305,
+ "fraction": 0.04994613100489138,
+ "reads": [
+  "HG003_R1.fastq.gz",
+  "HG003_R2.fastq.gz"
+ ]
+}

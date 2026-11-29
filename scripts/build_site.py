@@ -54,6 +54,7 @@ SECTIONS = [
             ("docs/METRICS.md", "docs/metrics.html", "Метрика приёмки"),
             ("docs/AGGREGATION.md", "docs/aggregation.html", "База частот"),
             ("docs/TRIO.md", "docs/trio.html", "Трио и родство"),
+            ("docs/CONTAMINATION.md", "docs/contamination.html", "Примесь чужой ДНК"),
             ("docs/RNASEQ.md", "docs/rnaseq.html", "RNA-seq и эталон ERCC"),
             ("docs/REPRODUCIBILITY.md", "docs/reproducibility.html", "Воспроизводимость"),
             ("CLAIMS_REGISTRY.md", "docs/claims.html", "Реестр утверждений"),

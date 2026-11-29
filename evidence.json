@@ -151,6 +151,21 @@
     "cohort_ge20x_no_known": "78",
     "cohort_ge20x_samples": "4",
     "cohort_ge20x_x": "20.9–34.5",
+    "contam_1_added": "0.99",
+    "contam_1_found": "1.16",
+    "contam_1_snp_f1": "0.9977",
+    "contam_2_added": "2.00",
+    "contam_2_found": "2.16",
+    "contam_2_snp_f1": "0.9953",
+    "contam_5_added": "4.99",
+    "contam_5_found": "5.16",
+    "contam_5_snp_f1": "0.9809",
+    "contam_bg_max": "0.6",
+    "contam_bg_min": "0.4",
+    "contam_control_max": "0.007",
+    "contam_err_max_pp": "0.17",
+    "contam_hg003_snp_f1": "0.9981",
+    "contam_mixes_ok": "3/3",
     "cpu_h_per_genome_lb": "19",
     "cpu_mh_100k_lb": "1.9",
     "cpu_mh_120k_lb": "2.3",
@@ -1025,14 +1040,14 @@
       "hap.py giab_v5.0q": true
     }
   },
-  "source_sha256": "e62e3e5dc3cb38577e85e8fbfbb81cb1a54ce2068801fbef800d3a9363e58bfb",
+  "source_sha256": "4017589dbb9c8597951c0db00f74627dddfd0db835beaa66cccbd452fb1d29ac",
   "tests": {
     "collected": 196,
     "failed": 0,
     "passed": 196,
     "ran": true,
     "returncode": 0,
-    "summary": "196 passed in 8.87s"
+    "summary": "196 passed in 7.50s"
   },
   "versions": {
     "bcftools": "1.25",

@@ -29,6 +29,8 @@ on:
       - "scripts/trio_check.py"
       - "scripts/mix_reads.py"
       - "scripts/contamination.py"
+      - "scripts/joint_compare.py"
+      - "scripts/check_provenance.py"
       - "scripts/concordance.py"
       - "docs/results/reference/hashes.tsv"
       - "Makefile"
@@ -48,7 +50,7 @@ concurrency:
 jobs:
   hg002:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -88,7 +90,13 @@ jobs:
       - name: Second reference sample HG003 (father of HG002), same code, GIAB v4.2.1
         run: |
           make data DATASET_ENV=config/dataset-hg003.env DATA_DIR=data/hg003
-          scripts/run_pipeline.sh -j cwl/jobs/hg003-chr20.yml -o results/hg003 threads=4
+          # CWLProv research object of this run: every input and output with its checksum
+          CWL_EXTRA_FLAGS="--provenance results/prov/hg003" \
+            scripts/run_pipeline.sh -j cwl/jobs/hg003-chr20.yml -o results/hg003 threads=4
+          python3 scripts/check_provenance.py results/prov/hg003 --md results/prov/hg003.md \
+            --expect data/hg003/reads/HG003_R1.fastq.gz --expect data/hg003/reads/HG003_R2.fastq.gz \
+            --expect data/hg003/truth/giab_v4.2.1.vcf.gz --expect results/hg003/HG003.vcf.gz \
+            --expect results/hg003/HG003.bam
           # thresholds were calibrated on HG002: reported for HG003, not enforced
           python3 scripts/qc_gate.py results/hg003/HG003.report.json || echo "QC gate: see the report above"
           cat results/hg003/HG003.report.md >> "$GITHUB_STEP_SUMMARY"
@@ -108,6 +116,25 @@ jobs:
           make contamination || status=$?
           cat results/contamination/contamination.md >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+      - name: Joint genotyping of the trio, DeepVariant gVCF and GLnexus, against calling each sample alone
+        run: |
+          make joint
+          cat results/joint/joint.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: joint
+          if-no-files-found: ignore
+          path: |
+            results/joint/joint.md
+            results/joint/joint.json
+            results/joint/trio.md
+            results/joint/trio.json
+            results/joint/trio.vcf.gz
+            results/prov/hg003.md
+            results/prov/hg003/workflow/
+            results/prov/hg003/metadata/
+            results/prov/hg003/*.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:

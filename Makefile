@@ -194,6 +194,49 @@ contamination: ## HG003 reads mixed with HG004 at 1, 2, 5 %: the added share mus
 	  --sample HG004=results/hg004/HG004.vcf.gz,results/hg004/HG004.bam --report HG003=results/hg003/HG003.report.json \
 	  "$${args[@]}" --md $(CONTAM_OUT)/contamination.md --json $(CONTAM_OUT)/contamination.json
 
+GLNEXUS_IMAGE ?= ghcr.io/dnanexus-rnd/glnexus@sha256:3882cbfba342b1a8cd22955c941fb174480ca468df2027ca267114db3ac1d06d
+JOINT_OUT ?= results/joint
+
+.PHONY: joint
+joint: ## trio: DeepVariant gVCF per sample, joint genotyping with GLnexus; accuracy and Mendelian errors, single vs joint (after make trio) -> $(JOINT_OUT)
+	mkdir -p $(JOINT_OUT)
+	declare -A bam=([HG002]=$(OUT)/HG002.bam [HG003]=results/hg003/HG003.bam [HG004]=results/hg004/HG004.bam)
+	declare -A dat=([HG002]=data [HG003]=data/hg003 [HG004]=data/hg004)
+	gvcfs=() happy=()
+	for s in HG002 HG003 HG004; do
+	  l=$${s,,}; d=$${dat[$$s]}
+	  [ -s results/dv/$$l/$$s.deepvariant.g.vcf.gz ] || scripts/run_pipeline.sh -w cwl/workflows/call-deepvariant.cwl \
+	    -j cwl/jobs/$$l-chr20.yml -o results/dv/$$l bam=$${bam[$$s]} reference=$$d/ref/ref.fa threads=$(THREADS)
+	  gvcfs+=(results/dv/$$l/$$s.deepvariant.g.vcf.gz)
+	done
+	docker run --rm $(DOCKER_RUN_OPTS) -u $$(id -u):$$(id -g) -v "$$PWD":/work -w /work $(GLNEXUS_IMAGE) \
+	  glnexus_cli --config DeepVariantWGS --threads $(THREADS) --dir /tmp/glnexus.db "$${gvcfs[@]}" > $(JOINT_OUT)/trio.bcf
+	docker run --rm $(DOCKER_RUN_OPTS) -u $$(id -u):$$(id -g) -v "$$PWD":/work -w /work $(TOOLS_IMAGE) bash -c '
+	  set -euo pipefail
+	  bcftools view --no-version -Oz -o $(JOINT_OUT)/trio.vcf.gz $(JOINT_OUT)/trio.bcf && tabix -f -p vcf $(JOINT_OUT)/trio.vcf.gz
+	  for s in HG002 HG003 HG004; do
+	    bcftools view --no-version -s $$s -Oz -o $(JOINT_OUT)/$$s.joint.vcf.gz $(JOINT_OUT)/trio.vcf.gz
+	    tabix -f -p vcf $(JOINT_OUT)/$$s.joint.vcf.gz
+	  done'
+	for s in HG002 HG003 HG004; do
+	  l=$${s,,}; d=$${dat[$$s]}
+	  [ -s $(JOINT_OUT)/happy_$$l/giab_v4.2.1.summary.csv ] || scripts/run_pipeline.sh -w cwl/tools/happy.cwl \
+	    -j cwl/jobs/$$l-chr20.yml -o $(JOINT_OUT)/happy_$$l truth_name=giab_v4.2.1 \
+	    truth_vcf=$$d/truth/giab_v4.2.1.vcf.gz truth_bed=$$d/truth/giab_v4.2.1.bed \
+	    query_vcf=$(JOINT_OUT)/$$s.joint.vcf.gz reference=$$d/ref/ref.fa stratification=$$d/strat threads=$(THREADS)
+	  happy+=(--happy "$$s=results/dv/$$l/giab_v4.2.1.summary.csv,$(JOINT_OUT)/happy_$$l/giab_v4.2.1.summary.csv")
+	done
+	python3 scripts/trio_check.py $(TRIO_INPUTS) \
+	  --vcf HG002=$(JOINT_OUT)/HG002.joint.vcf.gz --vcf HG003=$(JOINT_OUT)/HG003.joint.vcf.gz \
+	  --vcf HG004=$(JOINT_OUT)/HG004.joint.vcf.gz --vcf HG002_dv=results/dv/hg002/HG002.deepvariant.vcf.gz \
+	  --vcf HG003_dv=results/dv/hg003/HG003.deepvariant.vcf.gz --vcf HG004_dv=results/dv/hg004/HG004.deepvariant.vcf.gz \
+	  --trio HG002,HG003,HG004 --trio HG002_dv,HG003_dv,HG004_dv \
+	  --truth HG002=HG002_giab --truth HG003=HG003_giab --truth HG004=HG004_giab \
+	  --truth HG002_dv=HG002_giab --truth HG003_dv=HG003_giab --truth HG004_dv=HG004_giab \
+	  --md $(JOINT_OUT)/trio.md --json $(JOINT_OUT)/trio.json > /dev/null
+	python3 scripts/joint_compare.py --trio $(JOINT_OUT)/trio.json "$${happy[@]}" \
+	  --md $(JOINT_OUT)/joint.md --json $(JOINT_OUT)/joint.json
+
 .PHONY: db
 db: ## load result directories into results/results.sqlite and print the summary
 	python3 scripts/results_db.py ingest $$(ls -d results/*/ | grep -v '\.work/$$')

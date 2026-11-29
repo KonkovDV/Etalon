@@ -892,7 +892,7 @@
     "trio_truth_snv_informative": "3630",
     "trio_truth_snv_rate_pct": "0.36",
     "ts_tv": "2.19",
-    "unit_tests": "186"
+    "unit_tests": "196"
   },
   "cwl_tools": [
     "bam-finalize.cwl",
@@ -1025,14 +1025,14 @@
       "hap.py giab_v5.0q": true
     }
   },
-  "source_sha256": "394a1af3c5ad811f506fcebe14491e09c3ca161c7e7ac2b679e6f400a044053b",
+  "source_sha256": "e62e3e5dc3cb38577e85e8fbfbb81cb1a54ce2068801fbef800d3a9363e58bfb",
   "tests": {
-    "collected": 186,
+    "collected": 196,
     "failed": 0,
-    "passed": 186,
+    "passed": 196,
     "ran": true,
     "returncode": 0,
-    "summary": "186 passed in 6.07s"
+    "summary": "196 passed in 8.87s"
   },
   "versions": {
     "bcftools": "1.25",

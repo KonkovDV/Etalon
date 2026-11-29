@@ -2,7 +2,9 @@
 # pipeline and the result is compared with the published reference run
 # (docs/results/reference/hashes.tsv), then run again on 2 threads and compared byte for byte.
 # Its parents HG003 and HG004 go through the same code, and the trio check compares the three
-# (Mendelian errors, kinship) and must catch a deliberately swapped file.
+# (Mendelian errors, kinship) and must catch a deliberately swapped file. Finally HG003 reads
+# mixed with HG004 reads at 1, 2 and 5 % go through the pipeline, and the contamination estimate
+# must recover the added share and name HG004 as its source.
 # Runs when the pipeline changes, weekly, and on demand. GitLab CI runs the same steps
 # on the mirror (.gitlab-ci.yml, pipeline:hg002).
 name: pipeline
@@ -25,6 +27,8 @@ on:
       - "scripts/check_reproducibility.sh"
       - "scripts/check_against_reference.sh"
       - "scripts/trio_check.py"
+      - "scripts/mix_reads.py"
+      - "scripts/contamination.py"
       - "scripts/concordance.py"
       - "docs/results/reference/hashes.tsv"
       - "Makefile"
@@ -98,6 +102,12 @@ jobs:
         run: |
           make trio
           cat results/trio/trio.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Contamination, HG003 reads mixed with HG004 at 1, 2 and 5 %; the added share must be recovered
+        run: |
+          status=0
+          make contamination || status=$?
+          cat results/contamination/contamination.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:
@@ -132,6 +142,15 @@ jobs:
           name: trio
           if-no-files-found: ignore
           path: results/trio/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
+        with:
+          name: contamination
+          if-no-files-found: ignore
+          path: |
+            results/contamination/
+            results/mix/*/HG003.report.json
+            results/mix/*/HG003.report.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:

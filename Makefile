@@ -165,6 +165,35 @@ trio: ## trio HG002/HG003/HG004: Mendelian errors and KING kinship; a swapped fi
 	fi
 	echo "trio: the swapped file is caught, see $(TRIO_OUT)/swap.md"
 
+MIX_FRACTIONS ?= 0.01 0.02 0.05
+CONTAM_OUT ?= results/contamination
+
+.PHONY: contamination
+contamination: ## HG003 reads mixed with HG004 at 1, 2, 5 %: the added share must be recovered (after make trio) -> $(CONTAM_OUT)
+	args=()
+	for f in $(MIX_FRACTIONS); do
+	  d=data/mix/HG003_HG004_$$f
+	  [ -s $$d/mix.json ] || python3 scripts/mix_reads.py --prefix HG003 --fraction $$f --out $$d \
+	    --main data/hg003/reads/HG003_R1.fastq.gz data/hg003/reads/HG003_R2.fastq.gz \
+	    --other data/hg004/reads/HG004_R1.fastq.gz data/hg004/reads/HG004_R2.fastq.gz
+	  [ -s results/mix/$$f/HG003.vcf.gz ] || scripts/run_pipeline.sh -j cwl/jobs/hg003-chr20.yml -o results/mix/$$f \
+	    threads=$(THREADS) reads_1=$$d/HG003_R1.fastq.gz reads_2=$$d/HG003_R2.fastq.gz
+	  added=$$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["fraction"])' $$d/mix.json)
+	  args+=(--sample "HG003+HG004_$$f=results/mix/$$f/HG003.vcf.gz,results/mix/$$f/HG003.bam")
+	  args+=(--expect "HG003+HG004_$$f=HG004:$$added:HG003" --report "HG003+HG004_$$f=results/mix/$$f/HG003.report.json")
+	done
+	mkdir -p $(CONTAM_OUT)
+	for f in $(MIX_FRACTIONS); do cp data/mix/HG003_HG004_$$f/mix.json $(CONTAM_OUT)/mix_$$f.json; done
+	# in the tools image: samtools counts the reads
+	docker run --rm $(DOCKER_RUN_OPTS) -u $$(id -u):$$(id -g) -v "$$PWD":/work -w /work $(TOOLS_IMAGE) \
+	  python3 scripts/contamination.py --ref data/ref/ref.fa \
+	  --bed data/truth/giab_v4.2.1.bed --bed data/hg003/truth/giab_v4.2.1.bed --bed data/hg004/truth/giab_v4.2.1.bed \
+	  --candidate HG002=$(OUT)/HG002.vcf.gz --candidate HG003=results/hg003/HG003.vcf.gz \
+	  --candidate HG004=results/hg004/HG004.vcf.gz \
+	  --sample HG002=$(OUT)/HG002.vcf.gz,$(OUT)/HG002.bam --sample HG003=results/hg003/HG003.vcf.gz,results/hg003/HG003.bam \
+	  --sample HG004=results/hg004/HG004.vcf.gz,results/hg004/HG004.bam --report HG003=results/hg003/HG003.report.json \
+	  "$${args[@]}" --md $(CONTAM_OUT)/contamination.md --json $(CONTAM_OUT)/contamination.json
+
 .PHONY: db
 db: ## load result directories into results/results.sqlite and print the summary
 	python3 scripts/results_db.py ingest $$(ls -d results/*/ | grep -v '\.work/$$')

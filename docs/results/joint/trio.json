@@ -1,0 +1,875 @@
+{
+ "region_bp": 1944007,
+ "samples": {
+  "HG002_giab": {
+   "vcf": "data/truth/giab_v4.2.1.vcf.gz",
+   "alleles": 2931,
+   "unknown_positions": 0
+  },
+  "HG003_giab": {
+   "vcf": "data/hg003/truth/giab_v4.2.1.vcf.gz",
+   "alleles": 3053,
+   "unknown_positions": 0
+  },
+  "HG004_giab": {
+   "vcf": "data/hg004/truth/giab_v4.2.1.vcf.gz",
+   "alleles": 3245,
+   "unknown_positions": 0
+  },
+  "HG002": {
+   "vcf": "results/joint/HG002.joint.vcf.gz",
+   "alleles": 2929,
+   "unknown_positions": 0
+  },
+  "HG003": {
+   "vcf": "results/joint/HG003.joint.vcf.gz",
+   "alleles": 3050,
+   "unknown_positions": 3
+  },
+  "HG004": {
+   "vcf": "results/joint/HG004.joint.vcf.gz",
+   "alleles": 3228,
+   "unknown_positions": 3
+  },
+  "HG002_dv": {
+   "vcf": "results/dv/hg002/HG002.deepvariant.vcf.gz",
+   "alleles": 2929,
+   "unknown_positions": 347
+  },
+  "HG003_dv": {
+   "vcf": "results/dv/hg003/HG003.deepvariant.vcf.gz",
+   "alleles": 3051,
+   "unknown_positions": 348
+  },
+  "HG004_dv": {
+   "vcf": "results/dv/hg004/HG004.deepvariant.vcf.gz",
+   "alleles": 3230,
+   "unknown_positions": 376
+  }
+ },
+ "trios": [
+  {
+   "child": "HG002",
+   "father": "HG003",
+   "mother": "HG004",
+   "informative": 4184,
+   "errors": 13,
+   "rate": 0.003107074569789675,
+   "rate_ci": [
+    0.001816736817947392,
+    0.005309000656626813
+   ],
+   "skipped_unknown": 6,
+   "by_type": {
+    "SNV": {
+     "informative": 3609,
+     "errors": 13,
+     "rate": 0.0036021058464948737,
+     "rate_ci": [
+      0.002106346594870164,
+      0.0061534841120203035
+     ]
+    },
+    "indel": {
+     "informative": 575,
+     "errors": 0,
+     "rate": 0.0,
+     "rate_ci": [
+      0.0,
+      0.006636461093371823
+     ]
+    }
+   },
+   "error_sites": [
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 429137,
+     "ref": "C",
+     "alt": "T",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1132316,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1134213,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1142983,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1143024,
+     "ref": "A",
+     "alt": "C",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1149076,
+     "ref": "G",
+     "alt": "A",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1156729,
+     "ref": "A",
+     "alt": "C",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1161443,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1165407,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1179079,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1179241,
+     "ref": "G",
+     "alt": "A",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1509736,
+     "ref": "G",
+     "alt": "A",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1860952,
+     "ref": "C",
+     "alt": "T",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    }
+   ],
+   "error_sites_total": 13,
+   "errors_also_in_truth": 13,
+   "errors_from_calls": 0
+  },
+  {
+   "child": "HG002_dv",
+   "father": "HG003_dv",
+   "mother": "HG004_dv",
+   "informative": 4185,
+   "errors": 13,
+   "rate": 0.003106332138590203,
+   "rate_ci": [
+    0.0018163025040792045,
+    0.005307733846796568
+   ],
+   "skipped_unknown": 8,
+   "by_type": {
+    "SNV": {
+     "informative": 3614,
+     "errors": 13,
+     "rate": 0.0035971223021582736,
+     "rate_ci": [
+      0.0021034308358699873,
+      0.00614498445826552
+     ]
+    },
+    "indel": {
+     "informative": 571,
+     "errors": 0,
+     "rate": 0.0,
+     "rate_ci": [
+      0.0,
+      0.006682640512003088
+     ]
+    }
+   },
+   "error_sites": [
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 429137,
+     "ref": "C",
+     "alt": "T",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1132316,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1134213,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1142983,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1143024,
+     "ref": "A",
+     "alt": "C",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1149076,
+     "ref": "G",
+     "alt": "A",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1156729,
+     "ref": "A",
+     "alt": "C",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1161443,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1165407,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1179079,
+     "ref": "A",
+     "alt": "G",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1179241,
+     "ref": "G",
+     "alt": "A",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1509736,
+     "ref": "G",
+     "alt": "A",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    },
+    {
+     "chrom": "chr20_10000001_12000000",
+     "pos": 1860952,
+     "ref": "C",
+     "alt": "T",
+     "type": "SNV",
+     "child": 1,
+     "father": 0,
+     "mother": 0,
+     "kind": "extra",
+     "vs_truth": {}
+    }
+   ],
+   "error_sites_total": 13,
+   "errors_also_in_truth": 13,
+   "errors_from_calls": 0
+  }
+ ],
+ "pairs": [
+  {
+   "a": "HG002_giab",
+   "b": "HG003_giab",
+   "sites": 3560,
+   "het_a": 1532,
+   "het_b": 1731,
+   "het_het": 702,
+   "ibs0": 0,
+   "kinship": 0.2151394422310757,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG004_giab",
+   "sites": 3815,
+   "het_a": 1532,
+   "het_b": 2226,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.2003725385843534,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG002",
+   "sites": 2931,
+   "het_a": 1532,
+   "het_b": 1530,
+   "het_het": 1530,
+   "ibs0": 0,
+   "kinship": 0.4996734160679295,
+   "ibs0_share": 0.0,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG003",
+   "sites": 3556,
+   "het_a": 1530,
+   "het_b": 1729,
+   "het_het": 702,
+   "ibs0": 0,
+   "kinship": 0.21540349800552316,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG004",
+   "sites": 3798,
+   "het_a": 1531,
+   "het_b": 2210,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.2012830793905373,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG002_dv",
+   "sites": 2931,
+   "het_a": 1532,
+   "het_b": 1530,
+   "het_het": 1530,
+   "ibs0": 0,
+   "kinship": 0.4996734160679295,
+   "ibs0_share": 0.0,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG003_dv",
+   "sites": 3559,
+   "het_a": 1532,
+   "het_b": 1730,
+   "het_het": 702,
+   "ibs0": 0,
+   "kinship": 0.21520539546290618,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002_giab",
+   "b": "HG004_dv",
+   "sites": 3799,
+   "het_a": 1530,
+   "het_b": 2212,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.20122928915018706,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG004_giab",
+   "sites": 4197,
+   "het_a": 1731,
+   "het_b": 2226,
+   "het_het": 572,
+   "ibs0": 159,
+   "kinship": 0.06419004296183978,
+   "ibs0_share": 0.03788420300214439,
+   "relation": "distant"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG002",
+   "sites": 3559,
+   "het_a": 1731,
+   "het_b": 1530,
+   "het_het": 702,
+   "ibs0": 1,
+   "kinship": 0.21465808034345293,
+   "ibs0_share": 0.0002809778027535825,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG003",
+   "sites": 3053,
+   "het_a": 1731,
+   "het_b": 1729,
+   "het_het": 1729,
+   "ibs0": 1,
+   "kinship": 0.4991329479768786,
+   "ibs0_share": 0.00032754667540124465,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG004",
+   "sites": 4177,
+   "het_a": 1728,
+   "het_b": 2210,
+   "het_het": 572,
+   "ibs0": 158,
+   "kinship": 0.06500761808024377,
+   "ibs0_share": 0.03782619104620541,
+   "relation": "distant"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG002_dv",
+   "sites": 3558,
+   "het_a": 1730,
+   "het_b": 1530,
+   "het_het": 702,
+   "ibs0": 1,
+   "kinship": 0.2147239263803681,
+   "ibs0_share": 0.0002810567734682406,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG003_dv",
+   "sites": 3052,
+   "het_a": 1730,
+   "het_b": 1730,
+   "het_het": 1730,
+   "ibs0": 1,
+   "kinship": 0.49942196531791905,
+   "ibs0_share": 0.000327653997378768,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG003_giab",
+   "b": "HG004_dv",
+   "sites": 4180,
+   "het_a": 1730,
+   "het_b": 2212,
+   "het_het": 572,
+   "ibs0": 157,
+   "kinship": 0.0654490106544901,
+   "ibs0_share": 0.03755980861244019,
+   "relation": "distant"
+  },
+  {
+   "a": "HG004_giab",
+   "b": "HG002",
+   "sites": 3814,
+   "het_a": 2226,
+   "het_b": 1530,
+   "het_het": 753,
+   "ibs0": 1,
+   "kinship": 0.19994675186368477,
+   "ibs0_share": 0.00026219192448872575,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG004_giab",
+   "b": "HG003",
+   "sites": 4191,
+   "het_a": 2225,
+   "het_b": 1729,
+   "het_het": 572,
+   "ibs0": 156,
+   "kinship": 0.06575619625695499,
+   "ibs0_share": 0.03722261989978525,
+   "relation": "distant"
+  },
+  {
+   "a": "HG004_giab",
+   "b": "HG004",
+   "sites": 3246,
+   "het_a": 2226,
+   "het_b": 2210,
+   "het_het": 2209,
+   "ibs0": 1,
+   "kinship": 0.49752028854824165,
+   "ibs0_share": 0.00030807147258163895,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG004_giab",
+   "b": "HG002_dv",
+   "sites": 3812,
+   "het_a": 2224,
+   "het_b": 1530,
+   "het_het": 753,
+   "ibs0": 1,
+   "kinship": 0.20005327650506127,
+   "ibs0_share": 0.00026232948583420777,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG004_giab",
+   "b": "HG003_dv",
+   "sites": 4191,
+   "het_a": 2222,
+   "het_b": 1730,
+   "het_het": 572,
+   "ibs0": 158,
+   "kinship": 0.06477732793522267,
+   "ibs0_share": 0.03769983297542353,
+   "relation": "distant"
+  },
+  {
+   "a": "HG004_giab",
+   "b": "HG004_dv",
+   "sites": 3246,
+   "het_a": 2225,
+   "het_b": 2212,
+   "het_het": 2210,
+   "ibs0": 1,
+   "kinship": 0.4976335361730899,
+   "ibs0_share": 0.00030807147258163895,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG002",
+   "b": "HG003",
+   "sites": 3554,
+   "het_a": 1528,
+   "het_b": 1729,
+   "het_het": 702,
+   "ibs0": 0,
+   "kinship": 0.21553576911268038,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002",
+   "b": "HG004",
+   "sites": 3796,
+   "het_a": 1529,
+   "het_b": 2210,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.20139074618882055,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002",
+   "b": "HG002_dv",
+   "sites": 2929,
+   "het_a": 1530,
+   "het_b": 1530,
+   "het_het": 1530,
+   "ibs0": 0,
+   "kinship": 0.5,
+   "ibs0_share": 0.0,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG002",
+   "b": "HG003_dv",
+   "sites": 3557,
+   "het_a": 1530,
+   "het_b": 1730,
+   "het_het": 702,
+   "ibs0": 0,
+   "kinship": 0.21533742331288344,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002",
+   "b": "HG004_dv",
+   "sites": 3797,
+   "het_a": 1528,
+   "het_b": 2212,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.2013368983957219,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG003",
+   "b": "HG004",
+   "sites": 4171,
+   "het_a": 1726,
+   "het_b": 2209,
+   "het_het": 572,
+   "ibs0": 155,
+   "kinship": 0.06658195679796697,
+   "ibs0_share": 0.037161352193718536,
+   "relation": "distant"
+  },
+  {
+   "a": "HG003",
+   "b": "HG002_dv",
+   "sites": 3553,
+   "het_a": 1728,
+   "het_b": 1528,
+   "het_het": 702,
+   "ibs0": 0,
+   "kinship": 0.2156019656019656,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG003",
+   "b": "HG003_dv",
+   "sites": 3051,
+   "het_a": 1729,
+   "het_b": 1730,
+   "het_het": 1729,
+   "ibs0": 0,
+   "kinship": 0.4998554495518936,
+   "ibs0_share": 0.0,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG003",
+   "b": "HG004_dv",
+   "sites": 4174,
+   "het_a": 1728,
+   "het_b": 2211,
+   "het_het": 572,
+   "ibs0": 154,
+   "kinship": 0.06702208682406702,
+   "ibs0_share": 0.03689506468615237,
+   "relation": "distant"
+  },
+  {
+   "a": "HG004",
+   "b": "HG002_dv",
+   "sites": 3794,
+   "het_a": 2208,
+   "het_b": 1529,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.20149852823120148,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG004",
+   "b": "HG003_dv",
+   "sites": 4171,
+   "het_a": 2206,
+   "het_b": 1727,
+   "het_het": 572,
+   "ibs0": 157,
+   "kinship": 0.06559877955758962,
+   "ibs0_share": 0.03764085351234716,
+   "relation": "distant"
+  },
+  {
+   "a": "HG004",
+   "b": "HG004_dv",
+   "sites": 3230,
+   "het_a": 2210,
+   "het_b": 2212,
+   "het_het": 2210,
+   "ibs0": 0,
+   "kinship": 0.4997738579828132,
+   "ibs0_share": 0.0,
+   "relation": "duplicate"
+  },
+  {
+   "a": "HG002_dv",
+   "b": "HG003_dv",
+   "sites": 3556,
+   "het_a": 1530,
+   "het_b": 1729,
+   "het_het": 702,
+   "ibs0": 0,
+   "kinship": 0.21540349800552316,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG002_dv",
+   "b": "HG004_dv",
+   "sites": 3795,
+   "het_a": 1528,
+   "het_b": 2210,
+   "het_het": 753,
+   "ibs0": 0,
+   "kinship": 0.2014446227929374,
+   "ibs0_share": 0.0,
+   "relation": "parent-offspring"
+  },
+  {
+   "a": "HG003_dv",
+   "b": "HG004_dv",
+   "sites": 4174,
+   "het_a": 1729,
+   "het_b": 2208,
+   "het_het": 572,
+   "ibs0": 156,
+   "kinship": 0.06604013208026416,
+   "ibs0_share": 0.037374221370388115,
+   "relation": "distant"
+  }
+ ],
+ "failed": []
+}

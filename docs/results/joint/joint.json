@@ -1,0 +1,130 @@
+{
+ "mendel": {
+  "joint": {
+   "informative": 4184,
+   "errors": 13,
+   "rate": 0.003107074569789675,
+   "rate_ci": [
+    0.001816736817947392,
+    0.005309000656626813
+   ],
+   "errors_also_in_truth": 13,
+   "errors_from_calls": 0
+  },
+  "single": {
+   "informative": 4185,
+   "errors": 13,
+   "rate": 0.003106332138590203,
+   "rate_ci": [
+    0.0018163025040792045,
+    0.005307733846796568
+   ],
+   "errors_also_in_truth": 13,
+   "errors_from_calls": 0
+  }
+ },
+ "accuracy": {
+  "HG002": {
+   "single": {
+    "INDEL": {
+     "recall": 0.9953049999999999,
+     "precision": 0.991051,
+     "f1": 0.993174,
+     "fn": 2,
+     "fp": 4
+    },
+    "SNP": {
+     "recall": 0.999225,
+     "precision": 1.0,
+     "f1": 0.9996120000000001,
+     "fn": 2,
+     "fp": 0
+    }
+   },
+   "joint": {
+    "INDEL": {
+     "recall": 0.9953049999999999,
+     "precision": 0.9911110000000001,
+     "f1": 0.9932040000000001,
+     "fn": 2,
+     "fp": 4
+    },
+    "SNP": {
+     "recall": 0.999225,
+     "precision": 1.0,
+     "f1": 0.9996120000000001,
+     "fn": 2,
+     "fp": 0
+    }
+   }
+  },
+  "HG003": {
+   "single": {
+    "INDEL": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0
+    },
+    "SNP": {
+     "recall": 0.9992479999999999,
+     "precision": 1.0,
+     "f1": 0.999624,
+     "fn": 2,
+     "fp": 0
+    }
+   },
+   "joint": {
+    "INDEL": {
+     "recall": 1.0,
+     "precision": 1.0,
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0
+    },
+    "SNP": {
+     "recall": 0.998873,
+     "precision": 1.0,
+     "f1": 0.9994360000000001,
+     "fn": 3,
+     "fp": 0
+    }
+   }
+  },
+  "HG004": {
+   "single": {
+    "INDEL": {
+     "recall": 0.995662,
+     "precision": 1.0,
+     "f1": 0.997826,
+     "fn": 2,
+     "fp": 0
+    },
+    "SNP": {
+     "recall": 0.9947030000000001,
+     "precision": 0.999291,
+     "f1": 0.996992,
+     "fn": 15,
+     "fp": 2
+    }
+   },
+   "joint": {
+    "INDEL": {
+     "recall": 0.995662,
+     "precision": 1.0,
+     "f1": 0.997826,
+     "fn": 2,
+     "fp": 0
+    },
+    "SNP": {
+     "recall": 0.99435,
+     "precision": 0.9996450000000001,
+     "f1": 0.996991,
+     "fn": 16,
+     "fp": 1
+    }
+   }
+  }
+ }
+}

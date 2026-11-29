@@ -602,6 +602,26 @@ def contamination_claims():
     return claims
 
 
+def joint_claims():
+    """Ключи make joint (вызов по одному образцу и совместный) и пакета происхождения HG003."""
+    res = load("docs/results/joint/joint.json")
+    claims = {}
+    for tag in ("single", "joint"):
+        m = res["mendel"][tag]
+        claims["joint_%s_mendel_errors" % tag] = str(m["errors"])
+        claims["joint_%s_mendel_from_calls" % tag] = str(m["errors_from_calls"])
+        claims["joint_%s_mendel_rate_pct" % tag] = fmt(100 * m["rate"], 2)
+    for name, acc in res["accuracy"].items():
+        for tag in ("single", "joint"):
+            for vtype in ("SNP", "INDEL"):
+                claims["joint_%s_%s_%s_f1" % (name.lower(), tag, vtype.lower())] = fmt(acc[tag][vtype]["f1"])
+    text = read_text(os.path.join(ROOT, "docs", "results", "provenance", "hg003.md"))
+    m = re.search(r"(\d+) файлов данных \(([\d.]+) МБ\).*?PROV (\d+) действий", text)
+    claims["prov_data_files"], claims["prov_data_mb"], claims["prov_activities"] = m.group(1), m.group(2), m.group(3)
+    claims["prov_intact"] = "да" if "Итог: пакет цел." in text else "нет"
+    return claims
+
+
 def cohort_claims(ref, cram_formats, cohort=COHORT_120K):
     """Нижние оценки для когорты геномов 30x: CPU-часы и объём BAM и CRAM 3.1.
 
@@ -726,6 +746,7 @@ def build(run_tests):
     claims.update(cram_claims())
     claims.update(trio_claims())
     claims.update(contamination_claims())
+    claims.update(joint_claims())
     claims.update(cohort_claims(ref, load("docs/results/cram/cram.json")["formats"]))
 
     tests = pytest_numbers(run_tests)
